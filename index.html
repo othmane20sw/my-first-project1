@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tech Bridge — Connecting People &amp; Technology</title>
+<meta name="description" content="Tech Bridge connects people, ideas and technology: cloud, AI, software and cybersecurity, built with care." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; padding: 0; background: #000; }
+  body { height: 100%; }
+  #scene { position: fixed; inset: 0; display: block; width: 100vw; height: 100vh; }
+
+  :root {
+    --plum: #1a0418;
+    --core: #6a0a2a;
+    --pink: #ff2d6b;
+    --rose: #ff7ab0;
+    --gold: #ffd36b;
+    --ink: #fff4f8;
+    --muted: #e9c3d3;
+    --glass: rgba(26, 4, 24, 0.62);
+    --glass-strong: rgba(20, 3, 18, 0.82);
+    --line: rgba(255, 122, 176, 0.22);
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    color: var(--ink);
+    font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3 { font-family: "Space Grotesk", "Inter", sans-serif; line-height: 1.1; margin: 0; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+
+  /* ---------- Scroll host holds all page content over the fixed canvas ---------- */
+  #scroll-host { position: relative; z-index: 1; min-height: 300vh; }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px clamp(16px, 4vw, 48px);
+    transition: background .4s, backdrop-filter .4s, border-color .4s;
+    border-bottom: 1px solid transparent;
+  }
+  .nav.scrolled { background: rgba(14, 2, 13, 0.7); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.2rem; text-decoration: none; letter-spacing: .02em; }
+  .brand svg { width: 30px; height: 30px; }
+  .nav ul { list-style: none; display: flex; gap: clamp(14px, 2.4vw, 32px); margin: 0; padding: 0; }
+  .nav ul a { text-decoration: none; font-size: .95rem; color: var(--muted); transition: color .2s; }
+  .nav ul a:hover { color: var(--gold); }
+  .nav .cta-sm { padding: 9px 18px; border-radius: 999px; background: linear-gradient(120deg, var(--pink), var(--gold)); color: #2a0518; font-weight: 600; text-decoration: none; font-size: .9rem; white-space: nowrap; }
+  @media (max-width: 760px) { .nav ul { display: none; } }
+
+  /* ---------- Sections ---------- */
+  section { padding: clamp(80px, 12vh, 140px) clamp(16px, 5vw, 64px); max-width: 1200px; margin: 0 auto; }
+  .eyebrow { display: inline-block; font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+  h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); margin-bottom: 20px; }
+  .lead { font-size: clamp(1rem, 1.5vw, 1.18rem); color: var(--muted); max-width: 640px; }
+  .grad { background: linear-gradient(100deg, var(--rose), var(--pink) 40%, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .glass { background: var(--glass); border: 1px solid var(--line); border-radius: var(--radius); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+
+  /* Hero */
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-top: 120px; }
+  .hero h1 { font-size: clamp(3rem, 11vw, 8.5rem); font-weight: 700; letter-spacing: -.03em; text-shadow: 0 6px 40px rgba(26, 4, 24, .9); }
+  .hero p { font-size: clamp(1.05rem, 2vw, 1.35rem); color: var(--ink); max-width: 620px; margin: 22px auto 36px; text-shadow: 0 2px 20px rgba(0,0,0,.9); }
+  .btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .btn { padding: 14px 28px; border-radius: 999px; font-weight: 600; text-decoration: none; transition: transform .2s, box-shadow .2s; display: inline-block; border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+  .btn-primary { background: linear-gradient(120deg, var(--pink), var(--gold)); color: #2a0518; box-shadow: 0 10px 40px rgba(255, 45, 107, .35); }
+  .btn-ghost { background: rgba(26, 4, 24, .55); border: 1px solid var(--rose); color: var(--ink); backdrop-filter: blur(8px); }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 44px rgba(255, 45, 107, .5); }
+
+  .scroll-hint { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 5; font-size: .8rem; letter-spacing: .25em; color: var(--muted); text-transform: uppercase; pointer-events: none; transition: opacity .5s; animation: bob 2.2s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 6px); } }
+
+  /* About */
+  .split { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .split .text { padding: clamp(24px, 4vw, 44px); }
+  .photo { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: linear-gradient(135deg, var(--core), var(--pink) 60%, var(--gold)); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+  .photo:hover img { transform: scale(1.05); }
+  .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(26, 4, 24, .75)); pointer-events: none; }
+  .photo .cap { position: absolute; left: 18px; bottom: 14px; z-index: 1; font-size: .85rem; color: var(--ink); }
+  .about-photo { aspect-ratio: 4 / 5; }
+  .checks { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
+  .checks li { display: flex; gap: 12px; align-items: flex-start; color: var(--muted); }
+  .checks li::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 8px; border-radius: 50%; background: linear-gradient(120deg, var(--pink), var(--gold)); box-shadow: 0 0 12px var(--pink); }
+  @media (max-width: 860px) { .split { grid-template-columns: 1fr; } .about-photo { aspect-ratio: 16 / 11; } }
+
+  /* Services */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; margin-top: 48px; }
+  .card { overflow: hidden; display: flex; flex-direction: column; transition: transform .3s, border-color .3s; }
+  .card:hover { transform: translateY(-6px); border-color: rgba(255, 211, 107, .5); }
+  .card .photo { border: 0; border-radius: 0; aspect-ratio: 16 / 10; }
+  .card .body { padding: 22px 24px 26px; }
+  .card h3 { font-size: 1.3rem; margin-bottom: 8px; }
+  .card p { margin: 0; color: var(--muted); font-size: .96rem; }
+  .tag { display: inline-block; margin-top: 14px; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 0; overflow: hidden; }
+  .stat { padding: clamp(24px, 4vw, 40px) 20px; text-align: center; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: 0; }
+  .stat b { display: block; font-family: "Space Grotesk", sans-serif; font-size: clamp(2.2rem, 5vw, 3.4rem); }
+  .stat span { color: var(--muted); font-size: .92rem; }
+  @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } .stat:nth-child(2) { border-right: 0; } .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); } }
+
+  /* Process */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; margin-top: 48px; counter-reset: step; }
+  .step { padding: 28px 24px; position: relative; }
+  .step::before { counter-increment: step; content: "0" counter(step); font-family: "Space Grotesk", sans-serif; font-size: 2.6rem; font-weight: 700; display: block; margin-bottom: 10px; background: linear-gradient(100deg, var(--pink), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .step h3 { font-size: 1.2rem; margin-bottom: 8px; }
+  .step p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+  /* Gallery */
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 210px; gap: 16px; margin-top: 48px; }
+  .gallery .photo:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .gallery .photo:nth-child(4) { grid-column: span 2; }
+  @media (max-width: 860px) { .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 170px; } .gallery .photo:nth-child(4) { grid-column: span 2; } }
+  @media (max-width: 480px) { .gallery { grid-template-columns: 1fr; } .gallery .photo { grid-column: auto !important; grid-row: auto !important; } }
+
+  /* Quote */
+  .quote { padding: clamp(32px, 5vw, 60px); text-align: center; }
+  .quote blockquote { margin: 0 auto; font-family: "Space Grotesk", sans-serif; font-size: clamp(1.3rem, 2.8vw, 2rem); line-height: 1.35; max-width: 820px; }
+  .quote cite { display: block; margin-top: 22px; font-style: normal; color: var(--muted); }
+
+  /* Contact */
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 48px); padding: clamp(24px, 4vw, 52px); background: var(--glass-strong); }
+  form { display: grid; gap: 14px; }
+  label { font-size: .85rem; color: var(--muted); display: grid; gap: 6px; }
+  input, textarea { width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0, 0, 0, .35); color: var(--ink); font: inherit; outline: none; transition: border-color .2s; }
+  input:focus, textarea:focus { border-color: var(--gold); }
+  textarea { min-height: 120px; resize: vertical; }
+  .form-note { margin: 0; font-size: .9rem; color: var(--gold); min-height: 1.4em; }
+  @media (max-width: 860px) { .contact { grid-template-columns: 1fr; } }
+
+  footer { padding: 40px clamp(16px, 5vw, 64px) 60px; text-align: center; color: var(--muted); font-size: .88rem; position: relative; z-index: 1; }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .scroll-hint { animation: none; } }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.143.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.143.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Tech Bridge home">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="0"><stop stop-color="#ff2d6b"/><stop offset="1" stop-color="#ffd36b"/></linearGradient></defs>
+      <path d="M3 22 Q16 4 29 22" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M2 22 H30" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M9 22 V14.5 M16 22 V11 M23 22 V14.5" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    Tech Bridge
+  </a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+  </ul>
+  <a class="cta-sm" href="#contact">Get in touch</a>
+</nav>
+
+<div id="scroll-host">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <span class="eyebrow">Where ideas cross into reality</span>
+    <h1><span class="grad">Tech</span> Bridge</h1>
+    <p>We connect people, businesses and technology, turning bold ideas into software, cloud platforms and AI products that actually ship.</p>
+    <div class="btns">
+      <a class="btn btn-primary" href="#services">Explore what we build</a>
+      <a class="btn btn-ghost" href="#contact">Start a project</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="split">
+      <div class="text glass reveal">
+        <span class="eyebrow">About Tech Bridge</span>
+        <h2>The bridge between <span class="grad">what you need</span> and what's possible.</h2>
+        <p class="lead">Technology moves fast, and plenty of good ideas stall in the gap between vision and execution. Tech Bridge closes that gap. We're a team of engineers, designers and strategists who translate business goals into reliable, modern technology.</p>
+        <ul class="checks">
+          <li>Senior engineers who explain things in plain language</li>
+          <li>Transparent roadmaps, weekly demos, no surprises</li>
+          <li>Built to scale: secure, tested and documented from day one</li>
+        </ul>
+      </div>
+      <figure class="photo about-photo reveal" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1100&q=75" alt="A team collaborating around laptops" loading="lazy" />
+        <figcaption class="cap">Collaboration first, code second</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section style="padding-top:0">
+    <div class="stats glass reveal">
+      <div class="stat"><b class="grad" data-count="120">0</b><span>Projects delivered</span></div>
+      <div class="stat"><b class="grad" data-count="40" data-suffix="+">0</b><span>Engineers &amp; designers</span></div>
+      <div class="stat"><b class="grad" data-count="18">0</b><span>Countries served</span></div>
+      <div class="stat"><b class="grad" data-count="99" data-suffix="%">0</b><span>Client retention</span></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="reveal">
+      <span class="eyebrow">What we do</span>
+      <h2>Four bridges, <span class="grad">one team</span>.</h2>
+      <p class="lead">From the first sketch to production at scale, we cover the whole journey so you don't have to coordinate five vendors.</p>
+    </div>
+    <div class="cards">
+      <article class="card glass reveal">
+        <div class="photo"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=70" alt="Code on a laptop screen" loading="lazy" /></div>
+        <div class="body"><h3>Software &amp; Web</h3><p>Fast, accessible web apps and mobile experiences, built with modern frameworks and clean architecture.</p><span class="tag">React · Node · Flutter</span></div>
+      </article>
+      <article class="card glass reveal">
+        <div class="photo"><img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=70" alt="A white humanoid robot" loading="lazy" /></div>
+        <div class="body"><h3>AI &amp; Data</h3><p>Practical machine learning, intelligent assistants and data pipelines that turn raw data into decisions.</p><span class="tag">LLMs · Analytics · MLOps</span></div>
+      </article>
+      <article class="card glass reveal">
+        <div class="photo"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=70" alt="Rows of servers in a data center" loading="lazy" /></div>
+        <div class="body"><h3>Cloud &amp; DevOps</h3><p>Resilient infrastructure, CI/CD and cost-aware cloud migrations that keep you online and in budget.</p><span class="tag">AWS · Azure · Kubernetes</span></div>
+      </article>
+      <article class="card glass reveal">
+        <div class="photo"><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=70" alt="Abstract cybersecurity visual" loading="lazy" /></div>
+        <div class="body"><h3>Cybersecurity</h3><p>Audits, hardening and secure-by-design engineering to protect your users, your data and your reputation.</p><span class="tag">Audits · Zero Trust · Compliance</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="reveal">
+      <span class="eyebrow">How we work</span>
+      <h2>Crossing the bridge, <span class="grad">step by step</span>.</h2>
+    </div>
+    <div class="steps">
+      <div class="step glass reveal"><h3>Discover</h3><p>We listen, map your goals and users, and define what success looks like in measurable terms.</p></div>
+      <div class="step glass reveal"><h3>Design</h3><p>Prototypes, architecture and a clear roadmap, validated with real people before a line of production code.</p></div>
+      <div class="step glass reveal"><h3>Build</h3><p>Short sprints, weekly demos and automated testing, so you always see progress you can touch.</p></div>
+      <div class="step glass reveal"><h3>Grow</h3><p>Launch, monitor and iterate. We stay on as your long-term tech partner as you scale.</p></div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="reveal">
+      <span class="eyebrow">Inside Tech Bridge</span>
+      <h2>Technology with a <span class="grad">human touch</span>.</h2>
+    </div>
+    <div class="gallery">
+      <figure class="photo reveal" style="margin:0"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=75" alt="Earth at night with glowing network connections" loading="lazy" /><figcaption class="cap">A connected world</figcaption></figure>
+      <figure class="photo reveal" style="margin:0"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=70" alt="Close-up of a circuit board" loading="lazy" /><figcaption class="cap">Hardware</figcaption></figure>
+      <figure class="photo reveal" style="margin:0"><img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=700&q=70" alt="Laptop with colorful light" loading="lazy" /><figcaption class="cap">Product design</figcaption></figure>
+      <figure class="photo reveal" style="margin:0"><img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=75" alt="People working together in a modern office" loading="lazy" /><figcaption class="cap">Our studio</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section>
+    <div class="quote glass reveal">
+      <blockquote>“Tech Bridge didn't just build our platform. They helped us understand our own product better. Launch day was the calmest one we've ever had.”</blockquote>
+      <cite>Head of Product, fintech startup</cite>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact glass reveal">
+      <div>
+        <span class="eyebrow">Let's build together</span>
+        <h2>Ready to <span class="grad">cross the bridge</span>?</h2>
+        <p class="lead">Tell us about your idea, your challenge or your stalled project. We'll reply within one business day with honest next steps.</p>
+      </div>
+      <form id="contact-form">
+        <label>Name<input name="name" required autocomplete="name" /></label>
+        <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+        <label>Project<textarea name="msg" required placeholder="What would you like to build?"></textarea></label>
+        <button class="btn btn-primary" type="submit">Send message</button>
+        <p class="form-note" id="form-note" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer>© <span id="year"></span> Tech Bridge · Connecting people &amp; technology</footer>
+</div>
+
+<div class="scroll-hint" id="scroll-hint">scroll ↓</div>
+
+<!-- ===================== Page UI (independent of WebGL) ===================== -->
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear()
+
+  // Fallback for any photo that fails to load: keep the gradient frame visible.
+  document.querySelectorAll('.photo img').forEach(img => {
+    img.addEventListener('error', () => { img.style.opacity = '0' })
+  })
+
+  const nav = document.getElementById('nav'), hint = document.getElementById('scroll-hint')
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40)
+    hint.style.opacity = window.scrollY > 80 ? '0' : '1'
+  }, { passive: true })
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return
+      e.target.classList.add('in')
+      e.target.querySelectorAll('[data-count]').forEach(el => {
+        const end = +el.dataset.count, suffix = el.dataset.suffix || '', t0 = performance.now()
+        const tick = now => {
+          const k = Math.min(1, (now - t0) / 1600), ease = 1 - Math.pow(1 - k, 3)
+          el.textContent = Math.round(end * ease) + suffix
+          if (k < 1) requestAnimationFrame(tick)
+        }
+        requestAnimationFrame(tick)
+      })
+      io.unobserve(e.target)
+    })
+  }, { threshold: 0.15 })
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el))
+
+  document.getElementById('contact-form').addEventListener('submit', e => {
+    e.preventDefault()
+    document.getElementById('form-note').textContent = 'Thanks! Your message is noted. We\'ll be in touch soon.'
+    e.target.reset()
+  })
+</script>
+
+<!-- ===================== Three.js Storm scene ===================== -->
+<script type="module">
+import * as THREE from 'three'
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js'
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js'
+import { GammaCorrectionShader } from 'three/addons/shaders/GammaCorrectionShader.js'
+import { CopyShader } from 'three/addons/shaders/CopyShader.js'
+
+const CONFIG = {
+  bgColor: '#1a0418',
+  flameColor: '#ff2d6b',
+  flameColor2: '#ffd36b',
+  flameAmt: 0.2,
+  atmoColor: '#ff7ab0',
+  atmoCount: 300,
+  atmoSize: 24,
+  atmoSpeed: 1.0,
+  coreColor: '#6a0a2a',
+  midColor: '#ff2d6b',
+  rimColor: '#ffd36b',
+  opacity: 2,
+  pointSize: 80,
+  brightness: 1.6,
+  spin: 0.03,
+  blowUp: 0,
+  repelRadius: 1.4,
+  repelStrength: 4,
+  scrollDive: 3,
+  scrollGrow: 0.5,
+  scrollSpin: 0.6,
+  parallax: 0.7,
+}
+
+function hexToVec3(hex) {
+  const n = parseInt(hex.slice(1), 16)
+  return new THREE.Vector3(((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255)
+}
+
+const LAYERS = { NONE: 0, TORUS_SCENE: 1, BLOOM_SCENE: 2, ENTIRE_SCENE: 3 }
+
+// ---------- Renderer / scene / camera ----------
+const canvas = document.getElementById('scene')
+const renderer = new THREE.WebGL1Renderer({ canvas, antialias: true })
+renderer.setPixelRatio(devicePixelRatio)
+renderer.setSize(innerWidth, innerHeight)
+renderer.shadowMap.enabled = true
+renderer.shadowMap.type = THREE.VSMShadowMap
+
+const scene = new THREE.Scene()
+scene.background = new THREE.Color(0x000000)
+scene.fog = new THREE.Fog(0x000000, 0, 15)
+
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 80)
+camera.position.set(0, 0, 7)
+scene.add(camera)
+camera.layers.enable(LAYERS.TORUS_SCENE)
+camera.layers.enable(LAYERS.BLOOM_SCENE)
+camera.layers.enable(LAYERS.ENTIRE_SCENE)
+
+// ---------- Final composite pass ----------
+const FinalPass = {
+  uniforms: {
+    iTime: { value: 0 },
+    tDiffuse: { value: null }, torusTexture: { value: null }, bloomTexture: { value: null }, haloTexture: { value: null },
+    uBg: { value: hexToVec3(CONFIG.bgColor) },
+    uFlameA: { value: hexToVec3(CONFIG.flameColor) },
+    uFlameB: { value: hexToVec3(CONFIG.flameColor2) },
+    uFlameAmt: { value: CONFIG.flameAmt }
+  },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position, 1.0); }`,
+  fragmentShader: `
+uniform float iTime; uniform sampler2D tDiffuse; uniform sampler2D bloomTexture; uniform sampler2D torusTexture; uniform sampler2D haloTexture;
+uniform vec3 uBg; uniform vec3 uFlameA; uniform vec3 uFlameB; uniform float uFlameAmt;
+varying vec2 vUv;
+vec3 warp3d(vec3 pos, float t){ float curv=.8,a=1.9,b=0.7; pos*=2.;
+  pos.x+=curv*sin(t+a*pos.y)+t*b; pos.y+=curv*cos(t+a*pos.x);
+  pos.y+=curv*sin(t+a*pos.z)+t*b; pos.z+=curv*cos(t+a*pos.y);
+  pos.z+=curv*sin(t+a*pos.x)+t*b; pos.x+=curv*cos(t+a*pos.z);
+  return 0.5+0.5*cos(pos.xyz+vec3(1,2,4)); }
+void main(){
+  vec2 uv = 2.*vUv - 1.;
+  vec3 w = pow(warp3d(vec3(uv.x, sin(uv.y), uv.y), iTime*1.5), vec3(1.5));
+  vec3 flame = 1.5*uFlameA*w.x; flame*=w.y; flame += uFlameB*w.z;
+  flame *= smoothstep(0.25, 1., abs(uv.y));
+  float md = smoothstep(-0.7, 1., -uv.y*uv.x); flame *= md*md;
+  vec3 bg = uBg * (1.0 - 0.4 * length(uv));
+  vec3 halo = texture2D(haloTexture, vUv).xyz;
+  gl_FragColor = vec4(bg + flame*uFlameAmt + texture2D(bloomTexture, vUv).xyz + texture2D(torusTexture, vUv).xyz + texture2D(tDiffuse, vUv).xyz + halo, 1.);
+}`
+}
+
+// ---------- Composers ----------
+const renderScene = new RenderPass(scene, camera)
+
+const torusComposer = new EffectComposer(renderer)
+torusComposer.renderToScreen = false
+torusComposer.addPass(renderScene)
+torusComposer.addPass(new ShaderPass(GammaCorrectionShader))
+torusComposer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.22, 0.2, 0))
+torusComposer.addPass(new ShaderPass(CopyShader))
+
+const bloomComposer = new EffectComposer(renderer)
+bloomComposer.renderToScreen = false
+bloomComposer.addPass(renderScene)
+bloomComposer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.4, 0.55, 0))
+bloomComposer.addPass(new ShaderPass(GammaCorrectionShader))
+
+const finalComposer = new EffectComposer(renderer)
+finalComposer.addPass(renderScene)
+const finalPass = new ShaderPass(FinalPass)
+finalPass.uniforms.bloomTexture.value = bloomComposer.renderTarget1.texture
+finalPass.uniforms.torusTexture.value = torusComposer.renderTarget1.texture
+finalComposer.addPass(finalPass)
+
+// ---------- Pointer (world-space cursor void) ----------
+const POINTER = { ndc: new THREE.Vector2(0, 0), world: new THREE.Vector3(), activity: 0, active: false, lastMove: performance.now() }
+window.addEventListener('mousemove', e => {
+  POINTER.ndc.x = (e.clientX / window.innerWidth) * 2 - 1
+  POINTER.ndc.y = -((e.clientY / window.innerHeight) * 2 - 1)
+  POINTER.active = true; POINTER.lastMove = performance.now()
+}, { passive: true })
+window.addEventListener('mouseout', () => { POINTER.active = false }, { passive: true })
+
+const _ndc = new THREE.Vector3(), _dir = new THREE.Vector3(), _target = new THREE.Vector3()
+function updatePointer() {
+  _target.set(0, 0, 0)
+  if (POINTER.active) {
+    _ndc.set(POINTER.ndc.x, POINTER.ndc.y, 0.5).unproject(camera)
+    _dir.copy(_ndc).sub(camera.position).normalize()
+    const denom = _dir.z
+    if (Math.abs(denom) > 1e-4) {
+      const t = -camera.position.z / denom
+      if (t > 0 && Number.isFinite(t)) _target.copy(camera.position).addScaledVector(_dir, t)
+    }
+  }
+  POINTER.world.lerp(_target, 0.12)
+  const idle = (performance.now() - POINTER.lastMove) / 1000
+  const want = (POINTER.active && idle < 3) ? 1 : 0
+  POINTER.activity += (want - POINTER.activity) * 0.06
+}
+
+// ---------- Storm ----------
+class Storm {
+  constructor() {
+    const count = 50000, radius = 2.5
+    const positions = new Float32Array(count * 3)
+    const scales = new Float32Array(count)
+    const noises = new Float32Array(count)
+    const radialPush = new Float32Array(count)
+    const mixv = new Float32Array(count)
+    for (let i = 0; i < count; i++) {
+      const i3 = i * 3
+      let u, v, s
+      // Marsaglia: uniform point on the unit sphere
+      do { u = Math.random() * 2 - 1; v = Math.random() * 2 - 1; s = u * u + v * v } while (s >= 1 || s === 0)
+      const factor = 2 * Math.sqrt(1 - s)
+      const dx = u * factor, dy = v * factor, dz = 1 - 2 * s
+      const rN = Math.pow(Math.random(), 0.4)   // bias outward (most points near the shell)
+      const r = radius * (0.55 + rN * 0.45)
+      positions[i3] = dx * r; positions[i3 + 1] = dy * r; positions[i3 + 2] = dz * r
+      mixv[i] = rN
+      scales[i] = 0.45 + Math.random() * 0.8
+      noises[i] = Math.random()
+      radialPush[i] = 0.4 + rN * 1.1
+    }
+    const geometry = new THREE.BufferGeometry()
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
+    geometry.setAttribute('aScale', new THREE.Float32BufferAttribute(scales, 1))
+    geometry.setAttribute('aNoise', new THREE.Float32BufferAttribute(noises, 1))
+    geometry.setAttribute('aRadialPush', new THREE.Float32BufferAttribute(radialPush, 1))
+    geometry.setAttribute('aMix', new THREE.Float32BufferAttribute(mixv, 1))
+
+    this.uniforms = {
+      uTime:          { value: 0 },
+      uSize:          { value: CONFIG.pointSize },
+      uOpacity:       { value: 0 },
+      uBlowUp:        { value: CONFIG.blowUp },
+      uCursor:        { value: new THREE.Vector3() },
+      uRepelRadius:   { value: CONFIG.repelRadius },
+      uRepelStrength: { value: CONFIG.repelStrength },
+      uActivity:      { value: 0 },
+      uCore:          { value: hexToVec3(CONFIG.coreColor) },
+      uMid:           { value: hexToVec3(CONFIG.midColor) },
+      uRim:           { value: hexToVec3(CONFIG.rimColor) },
+      uBrightness:    { value: CONFIG.brightness },
+    }
+
+    const material = new THREE.ShaderMaterial({
+      uniforms: this.uniforms,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      vertexShader: `
+uniform float uTime; uniform float uSize; uniform float uBlowUp;
+uniform vec3 uCursor; uniform float uRepelRadius; uniform float uRepelStrength; uniform float uActivity;
+uniform vec3 uCore; uniform vec3 uMid; uniform vec3 uRim;
+attribute float aScale; attribute float aNoise; attribute float aRadialPush; attribute float aMix;
+varying vec3 vColor; varying float vBlowUp;
+void main() {
+  vec3 pos = position;
+
+  // Per-particle in/out wobble.
+  float t = uTime * 1.4 + aNoise * 6.2831;
+  float wobble = sin(t) * 0.1 * aRadialPush;
+  pos *= 1.0 + wobble;
+
+  // Slow secondary swirl on xz.
+  float swirlAngle = uTime * 0.05 + aNoise * 6.2831;
+  mat2 swirl = mat2(cos(swirlAngle), -sin(swirlAngle), sin(swirlAngle), cos(swirlAngle));
+  pos.xz = swirl * pos.xz;
+
+  // Blow-up — radial explosion with a squared falloff.
+  vec3 outward = normalize(pos + vec3(0.0001));
+  float blow = uBlowUp * uBlowUp;
+  pos += outward * blow * (10.0 + aNoise * 18.0) * aRadialPush;
+
+  vec4 modelPosition = modelMatrix * vec4(pos, 1.0);
+
+  vec3 toParticle = modelPosition.xyz - uCursor;
+  float dist = length(toParticle);
+  float falloff = smoothstep(uRepelRadius, 0.0, dist);
+  modelPosition.xyz += normalize(toParticle + vec3(0.0001)) * falloff * uRepelStrength * uActivity;
+
+  vec4 viewPosition = viewMatrix * modelPosition;
+  gl_Position = projectionMatrix * viewPosition;
+  gl_PointSize = uSize * aScale;
+  gl_PointSize *= (1.0 / -viewPosition.z);
+
+  // Three-stop radial gradient (aMix = biased radius 0..1).
+  float t1 = smoothstep(0.25, 0.85, aMix);
+  vec3 mix1 = mix(uCore, uMid, t1);
+  float t2 = clamp((aMix - 0.7) * 3.0, 0.0, 1.0);
+  vColor = mix(mix1, uRim, t2);
+  vBlowUp = uBlowUp;
+}`,
+      fragmentShader: `
+uniform float uOpacity; uniform float uBrightness;
+varying vec3 vColor; varying float vBlowUp;
+void main() {
+  vec2 uv = gl_PointCoord - 0.5;
+  float d = length(uv);
+  if (d > 0.5) discard;
+  float strength = pow(1.0 - d * 2.0, 4.5);
+  vec3 color = mix(vec3(0.0), vColor, strength);
+  float blowFade = 1.0 - smoothstep(0.15, 1.0, vBlowUp);
+  gl_FragColor = vec4(color * uBrightness, strength * uOpacity * blowFade);
+}`
+    })
+
+    this.points = new THREE.Points(geometry, material)
+    this.points.layers.enable(LAYERS.ENTIRE_SCENE)
+    this.group = new THREE.Group()
+    this.group.add(this.points)
+    scene.add(this.group)
+
+    this.appearStart = performance.now()
+    this.t0 = performance.now() / 1000
+  }
+
+  render(scroll, m) {
+    const t = performance.now() / 1000
+    const dt = Math.min(0.05, t - this.t0); this.t0 = t
+    this.uniforms.uTime.value = t
+    // Scroll dives in while the storm grows and engulfs; cursor parallax sways it.
+    camera.position.set(m.x * CONFIG.parallax, m.y * CONFIG.parallax, 7 - scroll * CONFIG.scrollDive)
+    camera.lookAt(0, 0, 0)
+    this.group.scale.setScalar(1 + scroll * CONFIG.scrollGrow)
+    const elapsed = performance.now() - this.appearStart
+    const fade = Math.max(0, Math.min(1, (elapsed - 300) / 1400))
+    this.uniforms.uOpacity.value = fade * CONFIG.opacity
+    this.uniforms.uBlowUp.value = CONFIG.blowUp
+    this.uniforms.uCursor.value.copy(POINTER.world)
+    this.uniforms.uActivity.value = POINTER.activity
+    this.group.rotation.y += dt * (CONFIG.spin + scroll * CONFIG.scrollSpin)
+    this.group.rotation.x += dt * CONFIG.spin * 0.33
+  }
+}
+
+// ---------- Ambient atmosphere motes ----------
+function createAtmosphere() {
+  const N = Math.round(CONFIG.atmoCount)
+  const positions = new Float32Array(N * 3), sizes = new Float32Array(N), seeds = new Float32Array(N)
+  for (let i = 0; i < N; i++) {
+    positions[i*3] = 2*Math.random()-1; positions[i*3+1] = 2*Math.random()-1; positions[i*3+2] = 2*Math.random()-1
+    sizes[i] = CONFIG.atmoSize * (0.4 + Math.random()); seeds[i] = Math.random()
+  }
+  const geo = new THREE.BufferGeometry()
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
+  geo.setAttribute('size', new THREE.Float32BufferAttribute(sizes, 1))
+  geo.setAttribute('seed', new THREE.Float32BufferAttribute(seeds, 1))
+
+  const atmoMat = new THREE.ShaderMaterial({
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false,
+    uniforms: {
+      uTime: { value: 0 },
+      uColor: { value: hexToVec3(CONFIG.atmoColor) },
+      uRes: { value: new THREE.Vector2(innerWidth * devicePixelRatio, innerHeight * devicePixelRatio) }
+    },
+    vertexShader: `
+attribute float size; attribute float seed; uniform float uTime; uniform vec2 uRes;
+varying float vA;
+vec3 warp(vec3 p, float t){ float c=0.9,a=1.9,b=0.02,s=0.05; p*=2.;
+  p.x+=c*sin(s*t+a*p.y)+t*b; p.y+=c*cos(s*t+a*p.x); p.y+=c*sin(s*t+a*p.z)+t*b;
+  p.z+=c*cos(s*t+a*p.y); p.z+=c*sin(s*t+a*p.x)+t*b; p.x+=c*cos(s*t+a*p.z);
+  return cos(p+vec3(1,2,4)); }
+void main(){
+  vec3 v = position*4.0 + warp(position, uTime)*1.2;
+  vec4 mv = modelViewMatrix * vec4(v, 1.0);
+  float r = length(v); float farF = 1.0 - smoothstep(5.0, 6.5, r); float nearF = smoothstep(0.0, 0.5, -mv.z);
+  vA = farF * nearF;
+  gl_PointSize = size * uRes.y / 900.0 / -mv.z; gl_PointSize = max(gl_PointSize, 1.0);
+  gl_Position = projectionMatrix * mv;
+}`,
+    fragmentShader: `
+uniform vec3 uColor; varying float vA;
+void main(){ vec2 p = gl_PointCoord - 0.5; float l = length(p); if (l > 0.5) discard;
+  float tex = smoothstep(0.5, 0.0, l); gl_FragColor = vec4(uColor * tex, tex * vA * 0.6); }`
+  })
+
+  const pts = new THREE.Points(geo, atmoMat)
+  pts.frustumCulled = false
+  pts.layers.enable(LAYERS.ENTIRE_SCENE)
+  pts.onBeforeRender = () => {
+    const t = performance.now() / 1000
+    atmoMat.uniforms.uTime.value = t * CONFIG.atmoSpeed * 8.0
+    pts.position.copy(camera.position)
+    finalPass.uniforms.iTime.value = t
+  }
+  scene.add(pts)
+  return { pts, atmoMat }
+}
+
+const sceneObj = new Storm()
+const atmo = createAtmosphere()
+
+// ---------- Scroll ----------
+const Lerp = (a, b, t) => a + (b - a) * t
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v))
+let scrollTarget = 0, scrollSmooth = 0, scrollCurrent = 0
+const mouseSmooth = { x: 0, y: 0 }
+
+function updateScroll() {
+  const max = document.documentElement.scrollHeight - window.innerHeight
+  scrollTarget = max > 0 ? clamp(window.scrollY / max, 0, 1) : 0
+}
+window.addEventListener('scroll', updateScroll, { passive: true }); updateScroll()
+
+// ---------- Render loop ----------
+function render() {
+  requestAnimationFrame(render)
+  scrollSmooth  = Lerp(scrollSmooth, scrollTarget, 0.10)
+  scrollCurrent = Lerp(scrollCurrent, scrollSmooth, 0.06)
+  mouseSmooth.x = Lerp(mouseSmooth.x, POINTER.ndc.x, 0.06)
+  mouseSmooth.y = Lerp(mouseSmooth.y, POINTER.ndc.y, 0.06)
+  updatePointer()
+  sceneObj.render(scrollCurrent, mouseSmooth)
+  camera.layers.set(LAYERS.TORUS_SCENE);  torusComposer.render()
+  camera.layers.set(LAYERS.BLOOM_SCENE);  bloomComposer.render()
+  camera.layers.set(LAYERS.ENTIRE_SCENE); finalComposer.render()
+}
+render()
+
+// ---------- Resize ----------
+window.addEventListener('resize', () => {
+  renderer.setPixelRatio(devicePixelRatio)
+  renderer.setSize(innerWidth, innerHeight)
+  camera.aspect = innerWidth / innerHeight
+  camera.updateProjectionMatrix()
+  for (const c of [torusComposer, bloomComposer, finalComposer]) {
+    c.setPixelRatio(devicePixelRatio)
+    c.setSize(innerWidth, innerHeight)
+  }
+  atmo.atmoMat.uniforms.uRes.value.set(innerWidth * devicePixelRatio, innerHeight * devicePixelRatio)
+  updateScroll()
+})
+</script>
+</body>
+</html>
