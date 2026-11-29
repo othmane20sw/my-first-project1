@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Maître Nadia Idrissi — Avocate au Barreau de Casablanca</title>
+<meta name="description" content="Cabinet d'avocat à Casablanca : droit des affaires, de la famille, immobilier, travail, pénal et recouvrement. Conseil et contentieux, en français, en arabe et en anglais." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Shippori+Mincho:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<style>
+  :root {
+    --ink: #09090b;
+    --ink-2: #111114;
+    --text: #e8e6e3;
+    --muted: #8b8a90;
+    --faint: #55545a;
+    --line: rgba(255, 255, 255, 0.09);
+    --line-2: rgba(255, 255, 255, 0.16);
+    --serif: "Shippori Mincho", "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --arabic: "Noto Naskh Arabic", "Shippori Mincho", serif;
+    --ease: cubic-bezier(.7, 0, .2, 1);
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--ink); }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
+  body {
+    margin: 0; background: var(--ink); color: var(--text);
+    font-family: var(--sans); font-weight: 300; font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  ::selection { background: var(--text); color: var(--ink); }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; letter-spacing: -0.01em; }
+  [lang="ar"] { font-family: var(--arabic); }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+
+  /* ---------- Fixed layers ---------- */
+  #gl, #ribbons { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; pointer-events: none; }
+  #gl { z-index: 0; }
+  #ribbons { z-index: 1; }
+  .grain {
+    position: fixed; inset: -50%; z-index: 80; pointer-events: none; opacity: .075;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .7 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    animation: grain 1.2s steps(6) infinite;
+  }
+  @keyframes grain {
+    0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -4%); }
+    60% { transform: translate(-4%, -1%); } 80% { transform: translate(3%, 3%); } 100% { transform: translate(0, 0); }
+  }
+  main, footer { position: relative; z-index: 2; }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 22px clamp(16px, 4vw, 56px);
+    font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+    transition: background .5s, border-color .5s; border-bottom: 1px solid transparent;
+  }
+  .nav.solid { background: rgba(9, 9, 11, .72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-color: var(--line); }
+  .brand { display: flex; align-items: baseline; gap: 12px; }
+  .brand b { font-family: var(--serif); font-weight: 500; font-size: 15px; letter-spacing: .04em; text-transform: none; }
+  .brand span { color: var(--muted); }
+  .nav ul { display: flex; gap: clamp(18px, 2.6vw, 40px); list-style: none; margin: 0; padding: 0; }
+  .nav ul a { color: var(--muted); transition: color .3s; }
+  .nav ul a:hover { color: var(--text); }
+  .nav .rdv { border-bottom: 1px solid var(--line-2); padding-bottom: 2px; }
+  @media (max-width: 860px) { .nav ul, .brand span { display: none; } }
+
+  /* ---------- Shared ---------- */
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px); }
+  section { padding: clamp(96px, 16vh, 180px) 0; }
+  .label { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+  .label i { font-style: normal; color: var(--text); }
+  .rule { height: 1px; background: var(--line); border: 0; margin: 0; }
+  .rv { opacity: 0; transform: translateY(28px); transition: opacity 1.2s var(--ease), transform 1.2s var(--ease); }
+  .rv.in { opacity: 1; transform: none; }
+
+  /* ---------- Hero ---------- */
+  .hero { min-height: 100vh; min-height: 100svh; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 140px 0 clamp(48px, 9vh, 96px); }
+  .hero-top { position: absolute; top: 110px; left: 0; right: 0; }
+  .hero-top .wrap { display: flex; justify-content: space-between; gap: 24px; }
+  .hero-ar { font-size: clamp(18px, 2vw, 22px); color: var(--muted); }
+  .hero-title { font-size: clamp(3rem, 10.5vw, 10.5rem); line-height: .98; font-weight: 400; }
+  .hero-title .ln { display: block; overflow: hidden; padding-bottom: .06em; }
+  .hero-title .w { display: inline-block; transform: translateY(110%); transition: transform 1.6s var(--ease); }
+  .hero-title em { font-style: normal; color: var(--muted); }
+  body.ready .hero-title .w { transform: none; }
+  .hero-foot { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; margin-top: clamp(32px, 6vh, 64px); }
+  .hero-foot p { max-width: 520px; margin: 0; color: var(--muted); font-size: clamp(14px, 1.2vw, 16px); }
+  .hero-foot p strong { color: var(--text); font-weight: 400; }
+  .cue { display: flex; align-items: center; gap: 14px; }
+  .cue i { display: block; width: 1px; height: 56px; background: var(--line-2); position: relative; overflow: hidden; }
+  .cue i::after { content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--text); animation: cue 2.4s var(--ease) infinite; }
+  @keyframes cue { to { top: 100%; } }
+  .vert { position: absolute; right: clamp(10px, 1.6vw, 24px); top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; font-size: 10px; letter-spacing: .3em; color: var(--faint); text-transform: uppercase; }
+  .fade-in { opacity: 0; transition: opacity 1.6s .6s ease; }
+  body.ready .fade-in { opacity: 1; }
+  @media (max-width: 700px) { .hero-foot { grid-template-columns: 1fr; } .vert { display: none; } .hero-top .wrap { flex-direction: column; } }
+
+  /* ---------- Cabinet ---------- */
+  .two { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(32px, 6vw, 96px); }
+  .statement { font-family: var(--serif); font-size: clamp(1.6rem, 3.2vw, 2.9rem); line-height: 1.3; margin: 0 0 40px; }
+  .statement span { color: var(--muted); }
+  .facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; margin: 48px 0 0; border-top: 1px solid var(--line); }
+  .facts div { padding: 22px 24px 22px 0; border-bottom: 1px solid var(--line); }
+  .facts dt { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .facts dd { margin: 0; font-family: var(--serif); font-size: 18px; }
+  .body-copy { color: var(--muted); max-width: 640px; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } .facts { grid-template-columns: 1fr; } }
+
+  /* ---------- Expertises (plates) ---------- */
+  .sec-head { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; margin-bottom: clamp(48px, 8vh, 88px); }
+  .sec-head h2 { font-size: clamp(2.2rem, 5.4vw, 4.8rem); line-height: 1.04; }
+  .sec-head p { color: var(--muted); max-width: 460px; justify-self: end; margin: 0; }
+  @media (max-width: 860px) { .sec-head { grid-template-columns: 1fr; } .sec-head p { justify-self: start; } }
+  .plates { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 4vw, 64px) clamp(20px, 3vw, 48px); }
+  @media (max-width: 980px) { .plates { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .plates { grid-template-columns: 1fr; } }
+  .plate { display: block; width: 100%; text-align: left; }
+  .plate .paper { aspect-ratio: 600 / 848; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .9); transition: transform 1s var(--ease), filter 1s var(--ease); filter: brightness(.82) grayscale(1); }
+  .plate .paper svg { width: 100%; height: 100%; display: block; }
+  .plate:hover .paper, .plate:focus-visible .paper { transform: translateY(-8px); filter: brightness(1) grayscale(1); }
+  .plate:focus-visible { outline: 1px solid var(--line-2); outline-offset: 8px; }
+  .plate .cap { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: baseline; padding-top: 18px; border-top: 1px solid var(--line); margin-top: 22px; }
+  .plate .no { font-size: 11px; letter-spacing: .2em; color: var(--muted); }
+  .plate h3 { font-size: clamp(1.15rem, 1.6vw, 1.4rem); }
+  .plate .ar { color: var(--muted); font-size: 16px; }
+  .plate .go { grid-column: 2 / 4; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--faint); transition: color .4s; }
+  .plate:hover .go { color: var(--text); }
+
+  /* ---------- Méthode ---------- */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+  .step { padding: 32px 28px 8px 0; border-right: 1px solid var(--line); margin-right: 28px; }
+  .step:last-child { border-right: 0; margin-right: 0; }
+  .step .n { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .2em; color: var(--muted); margin-bottom: 48px; padding-right: 4px; }
+  .step .n [lang="ar"] { font-size: 18px; letter-spacing: 0; }
+  .step h3 { font-size: 1.6rem; margin-bottom: 12px; }
+  .step p { margin: 0; color: var(--muted); font-size: 14px; }
+  @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } .step:nth-child(2) { border-right: 0; margin-right: 0; } .step { padding-bottom: 32px; border-bottom: 1px solid var(--line); } }
+  @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } .step { border-right: 0; margin-right: 0; } }
+
+  .quote { text-align: center; }
+  .quote blockquote { margin: 0 auto; max-width: 980px; font-family: var(--serif); font-size: clamp(1.8rem, 4.4vw, 3.8rem); line-height: 1.22; }
+  .quote blockquote span { color: var(--muted); }
+  .quote .ar { margin-top: 28px; color: var(--muted); font-size: clamp(18px, 2vw, 24px); }
+
+  /* ---------- Sceau génératif ---------- */
+  .seal-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .seal-stage { position: relative; aspect-ratio: 1; max-width: 560px; width: 100%; margin: 0 auto; }
+  .seal-stage svg { width: 100%; height: 100%; display: block; }
+  .seal-stage::before { content: ""; position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.05), transparent 70%); }
+  .seal-live .d { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.8s var(--ease) forwards; }
+  .seal-live .t { opacity: 0; animation: fadeIn 1.6s 1.8s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fadeIn { to { opacity: 1; } }
+  .seal-meta { border-top: 1px solid var(--line); margin: 36px 0; }
+  .seal-meta div { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .seal-meta dt { color: var(--muted); }
+  .seal-meta dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .btn-line { display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; border: 1px solid var(--line-2); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; transition: background .4s, color .4s; margin: 0 10px 10px 0; }
+  .btn-line:hover { background: var(--text); color: var(--ink); }
+  @media (max-width: 860px) { .seal-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- Contact ---------- */
+  .contact h2 { font-size: clamp(2.4rem, 6vw, 5.4rem); line-height: 1.02; margin-bottom: 40px; }
+  .coords { display: grid; gap: 22px; }
+  .coords div { border-top: 1px solid var(--line); padding-top: 14px; }
+  .coords dt { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  .coords dd { margin: 6px 0 0; font-family: var(--serif); font-size: 19px; }
+  form { display: grid; gap: 26px; }
+  .field { display: grid; gap: 4px; }
+  .field label { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  .field input, .field textarea, .field select {
+    width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line-2); color: var(--text);
+    padding: 10px 0; font: inherit; font-size: 16px; outline: none; border-radius: 0; transition: border-color .3s;
+  }
+  .field select option { background: var(--ink-2); }
+  .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--text); }
+  .field textarea { min-height: 110px; resize: vertical; }
+  .consent { display: flex; gap: 12px; font-size: 13px; color: var(--muted); align-items: flex-start; }
+  .consent input { margin-top: 5px; accent-color: #e8e6e3; }
+  .form-note { min-height: 1.5em; margin: 0; font-size: 14px; }
+  .send { justify-self: start; }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0 48px; font-size: 12px; color: var(--muted); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; }
+
+  /* ---------- Inspection modal ---------- */
+  .modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .7s var(--ease); }
+  .modal[hidden] { display: none; }
+  .modal.open { opacity: 1; }
+  .m-backdrop { position: absolute; inset: 0; background: rgba(6, 6, 8, .94); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .m-inner { position: relative; width: 100%; height: 100%; display: grid; grid-template-columns: 1fr minmax(300px, 400px); gap: clamp(24px, 4vw, 64px); padding: clamp(64px, 9vh, 96px) clamp(16px, 4vw, 56px) clamp(24px, 5vh, 56px); overflow: auto; }
+  .m-stage { display: flex; align-items: center; justify-content: center; min-height: 0; }
+  .m-doc { position: relative; height: min(80vh, 100%); max-width: 100%; aspect-ratio: 600 / 848; cursor: none; touch-action: none; box-shadow: 0 50px 100px -30px #000; transform: translateY(20px); transition: transform 1s var(--ease); }
+  .modal.open .m-doc { transform: none; }
+  .m-doc > svg { width: 100%; height: 100%; display: block; }
+  .loupe { position: absolute; left: 0; top: 0; width: 190px; height: 190px; border-radius: 50%; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .3s; border: 1px solid rgba(9,9,11,.85); box-shadow: 0 0 0 1px rgba(255,255,255,.4), 0 24px 50px rgba(0,0,0,.55); background: #ebe8e1; will-change: transform; }
+  .loupe.on { opacity: 1; }
+  .loupe-inner { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+  .loupe-inner svg { display: block; width: 100%; height: auto; }
+  .loupe::before, .loupe::after { content: ""; position: absolute; background: rgba(9, 9, 11, .5); z-index: 1; }
+  .loupe::before { left: 50%; top: 38%; width: 1px; height: 24%; }
+  .loupe::after { top: 50%; left: 38%; height: 1px; width: 24%; }
+  .m-info { align-self: center; padding-bottom: 12px; }
+  .m-info h3 { font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.1; margin: 18px 0 6px; }
+  .m-info .ar { color: var(--muted); font-size: 20px; margin: 0 0 22px; }
+  .m-info p { color: var(--muted); }
+  .m-info ul { list-style: none; padding: 0; margin: 22px 0; border-top: 1px solid var(--line); }
+  .m-info li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .readout { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; margin-top: 24px; }
+  .readout b { color: var(--text); font-weight: 400; }
+  .hint { font-size: 12px; color: var(--faint) !important; }
+  .m-nav { display: flex; justify-content: space-between; margin-top: 28px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+  .m-nav button { color: var(--muted); transition: color .3s; }
+  .m-nav button:hover { color: var(--text); }
+  .m-close { position: absolute; top: 24px; right: clamp(16px, 4vw, 56px); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; z-index: 2; }
+  .m-count { position: absolute; top: 24px; left: clamp(16px, 4vw, 56px); font-size: 11px; letter-spacing: .22em; color: var(--muted); }
+  @media (max-width: 900px) {
+    .m-inner { grid-template-columns: 1fr; align-content: start; }
+    .m-doc { height: auto; width: min(100%, 520px); }
+    .loupe { width: 140px; height: 140px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .grain { animation: none; }
+    .rv, .hero-title .w, .fade-in { transition: none; opacity: 1; transform: none; }
+    .seal-live .d { animation: none; stroke-dashoffset: 0; }
+    .seal-live .t { animation: none; opacity: 1; }
+    .cue i::after { animation: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="ribbons" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="#top"><b>N. Idrissi</b><span>Avocate · Casablanca</span></a>
+  <ul>
+    <li><a href="#cabinet">Cabinet</a></li>
+    <li><a href="#expertises">Expertises</a></li>
+    <li><a href="#methode">Méthode</a></li>
+    <li><a href="#sceau">Sceau</a></li>
+  </ul>
+  <a class="rdv" href="#contact">Rendez-vous</a>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="hero-top fade-in">
+      <div class="wrap">
+        <span class="label">Cabinet d'avocat — <i>Conseil &amp; contentieux</i></span>
+        <span class="hero-ar" lang="ar" dir="rtl">مكتب المحاماة — الدار البيضاء</span>
+      </div>
+    </div>
+    <div class="wrap">
+      <h1 class="hero-title" aria-label="Le droit, lu avec précision.">
+        <span class="ln" aria-hidden="true"><span class="w">Le&nbsp;droit,</span></span>
+        <span class="ln" aria-hidden="true"><span class="w" style="transition-delay:.12s"><em>lu</em>&nbsp;avec</span></span>
+        <span class="ln" aria-hidden="true"><span class="w" style="transition-delay:.24s">précision.</span></span>
+      </h1>
+      <div class="hero-foot fade-in">
+        <p><strong>Maître Nadia Idrissi</strong>, avocate au Barreau de Casablanca. Conseil et défense des particuliers et des entreprises devant les juridictions marocaines, en français, en arabe et en anglais.</p>
+        <div class="cue label"><i></i>Défiler</div>
+      </div>
+    </div>
+    <div class="vert fade-in">33.5731° N · 7.5898° O — Barreau de Casablanca</div>
+  </header>
+
+  <!-- CABINET -->
+  <section id="cabinet">
+    <div class="wrap two">
+      <div class="label rv">01 — <i>Le cabinet</i></div>
+      <div>
+        <p class="statement rv">Un cabinet volontairement réduit, <span>pour que chaque dossier soit suivi personnellement, de la première consultation jusqu'à l'exécution de la décision.</span></p>
+        <p class="body-copy rv">Le droit marocain se lit en plusieurs langues et à plusieurs niveaux : textes, jurisprudence, pratique des tribunaux. Notre travail consiste à le traduire en décisions claires pour vous, puis à défendre ces décisions avec rigueur, à l'écrit comme à l'audience.</p>
+        <dl class="facts rv">
+          <div><dt>Barreau</dt><dd>Casablanca</dd></div>
+          <div><dt>Langues</dt><dd>Français · <span lang="ar">العربية</span> · English</dd></div>
+          <div><dt>Juridictions</dt><dd>Première instance, commerce, appel</dd></div>
+          <div><dt>Honoraires</dt><dd>Convention écrite et transparente</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERTISES -->
+  <section id="expertises">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="label rv" style="margin-bottom:24px">02 — <i>Expertises</i></div>
+          <h2 class="rv">Six domaines,<br/>lus à la loupe.</h2>
+        </div>
+        <p class="rv">Chaque planche est un document généré pour votre visite. Ouvrez-la et examinez-la à la loupe : comme dans tout dossier, l'essentiel se cache souvent dans les petites lignes.</p>
+      </div>
+      <div class="plates" id="plates"></div>
+    </div>
+  </section>
+
+  <!-- MÉTHODE -->
+  <section id="methode">
+    <div class="wrap">
+      <div class="label rv" style="margin-bottom:48px">03 — <i>Méthode</i></div>
+      <div class="steps">
+        <div class="step rv"><div class="n"><span>01</span><span lang="ar">١</span></div><h3>Écouter</h3><p>Une première consultation pour comprendre votre situation, vos objectifs et vos contraintes, sans jargon.</p></div>
+        <div class="step rv"><div class="n"><span>02</span><span lang="ar">٢</span></div><h3>Analyser</h3><p>Lecture des pièces, des textes applicables et de la jurisprudence. Les risques sont chiffrés et expliqués.</p></div>
+        <div class="step rv"><div class="n"><span>03</span><span lang="ar">٣</span></div><h3>Décider</h3><p>Une stratégie écrite, avec les options possibles, leurs délais et leur coût, pour décider en connaissance de cause.</p></div>
+        <div class="step rv"><div class="n"><span>04</span><span lang="ar">٤</span></div><h3>Défendre</h3><p>Négociation, rédaction ou audience : nous portons le dossier jusqu'au bout et vous tenons informé à chaque étape.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="quote">
+    <div class="wrap">
+      <blockquote class="rv">« Nul n'est censé ignorer la loi. »<br/><span>Personne n'est obligé de la lire seul.</span></blockquote>
+      <p class="ar rv" lang="ar" dir="rtl">لا يُعذر أحد بجهله للقانون</p>
+    </div>
+  </section>
+
+  <!-- SCEAU -->
+  <section id="sceau">
+    <div class="wrap seal-grid">
+      <div class="seal-stage rv" id="seal-stage"></div>
+      <div>
+        <div class="label rv" style="margin-bottom:24px">04 — <i>Sceau génératif</i></div>
+        <h2 class="rv" style="font-size:clamp(2rem,4.4vw,3.8rem);line-height:1.08">Un sceau unique,<br/>pour votre séance.</h2>
+        <p class="body-copy rv" style="margin-top:24px">À chaque visite, un sceau inspiré des étoiles du zellige est tracé à partir d'une graine propre à votre séance. Il est déterministe : il reste le même tant que la séance dure, et il signe aussi les six planches que vous avez consultées.</p>
+        <dl class="seal-meta rv" id="seal-meta"></dl>
+        <div class="rv">
+          <button class="btn-line" id="seal-redraw" type="button">Retracer</button>
+          <button class="btn-line" id="seal-dl" type="button">Télécharger le SVG</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap two">
+      <div>
+        <div class="label rv" style="margin-bottom:24px">05 — <i>Contact</i></div>
+        <dl class="coords rv">
+          <div><dt>Adresse</dt><dd>Boulevard d'Anfa, Casablanca</dd></div>
+          <div><dt>Téléphone</dt><dd>+212 5 22 00 00 00</dd></div>
+          <div><dt>E-mail</dt><dd>contact@cabinet.example</dd></div>
+          <div><dt>Horaires</dt><dd>Lun – Ven, 9h – 18h · sur rendez-vous</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h2 class="rv">Exposez-nous<br/>votre situation.</h2>
+        <form id="form" class="rv" novalidate>
+          <div class="field"><label for="f-name">Nom complet</label><input id="f-name" name="name" required autocomplete="name" /></div>
+          <div class="field"><label for="f-contact">Téléphone ou e-mail</label><input id="f-contact" name="contact" required autocomplete="email" /></div>
+          <div class="field"><label for="f-area">Domaine</label><select id="f-area" name="area"></select></div>
+          <div class="field"><label for="f-msg">Votre message</label><textarea id="f-msg" name="msg" required placeholder="Quelques lignes suffisent. Ne joignez aucune pièce confidentielle à ce stade."></textarea></div>
+          <label class="consent"><input type="checkbox" required id="f-ok" /> J'accepte que ces informations soient utilisées uniquement pour me recontacter, conformément à la loi n° 09-08 relative à la protection des données personnelles.</label>
+          <button class="btn-line send" type="submit">Envoyer la demande</button>
+          <p class="form-note" id="form-note" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Cabinet Nadia Idrissi — Avocate au Barreau de Casablanca</span>
+    <span>Les informations de ce site sont générales et ne constituent pas un avis juridique.</span>
+  </div>
+</footer>
+
+<!-- INSPECTION MODAL -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" hidden>
+  <div class="m-backdrop" data-close></div>
+  <div class="m-inner">
+    <span class="m-count" id="m-count"></span>
+    <button class="m-close" id="m-close" data-close type="button">Fermer ✕</button>
+    <div class="m-stage">
+      <div class="m-doc" id="m-doc">
+        <div class="loupe" id="loupe"><div class="loupe-inner" id="loupe-inner"></div></div>
+      </div>
+    </div>
+    <aside class="m-info">
+      <div class="label">Planche <i id="m-no"></i> — Inspection</div>
+      <h3 id="m-title"></h3>
+      <p class="ar" id="m-ar" lang="ar" dir="rtl"></p>
+      <p id="m-lead"></p>
+      <ul id="m-items"></ul>
+      <div class="readout"><span>Loupe ×<b id="m-zoom">3.0</b></span><span id="m-coord">x — mm · y — mm</span></div>
+      <p class="hint">Survolez le document pour l'inspecter (ou faites glisser au doigt). Molette ou touches + / − pour le grossissement.</p>
+      <div class="m-nav"><button type="button" id="m-prev">← Précédente</button><button type="button" id="m-next">Suivante →</button></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict'
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const $ = s => document.querySelector(s)
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+  $('#year').textContent = new Date().getFullYear()
+
+  /* ================= Session seed (deterministic per visit) ================= */
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0
+      let t = Math.imul(a ^ a >>> 15, 1 | a)
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t
+      return ((t ^ t >>> 14) >>> 0) / 4294967296
+    }
+  }
+  let SEED = 0
+  try { SEED = Number(sessionStorage.getItem('ni-seed')) >>> 0 } catch (e) {}
+  if (!SEED) {
+    SEED = (window.crypto && crypto.getRandomValues) ? crypto.getRandomValues(new Uint32Array(1))[0] : Math.floor(Math.random() * 4294967295)
+    SEED = SEED || 1
+    try { sessionStorage.setItem('ni-seed', String(SEED)) } catch (e) {}
+  }
+  const REF = 'NI-' + SEED.toString(36).toUpperCase().padStart(7, '0').slice(-6)
+  const TODAY = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+
+  /* ================= Content ================= */
+  const METHOD = "Chaque dossier commence par une consultation et une lecture complète des pièces. Nous identifions les textes applicables, la jurisprudence pertinente et les délais à respecter, puis nous vous remettons une analyse écrite des options possibles, de leurs risques et de leur coût prévisible."
+  const DELIV = "Une convention d'honoraires écrite avant toute diligence, un interlocuteur unique, des comptes rendus après chaque étape importante et une copie de tous les actes rédigés ou déposés en votre nom."
+  const AREAS = [
+    { no: '01', fr: 'Droit des affaires', ar: 'قانون الأعمال',
+      lead: "Création et structuration de sociétés, contrats commerciaux, accompagnement des dirigeants et règlement des litiges entre partenaires.",
+      objet: "Accompagner les entrepreneurs et les sociétés à chaque étape : choix de la forme sociale, rédaction des statuts, pactes d'associés, cessions de parts ou d'actions, contrats commerciaux et précontentieux.",
+      cadre: "Le droit marocain des sociétés repose notamment sur la loi n° 17-95 relative aux sociétés anonymes et sur la loi n° 5-96 relative notamment aux SARL, complétées par le Code de commerce (loi n° 15-95). Les litiges commerciaux relèvent des juridictions de commerce.",
+      items: ['Constitution de SARL et de SA', "Pactes d'associés et cessions", 'Contrats commerciaux', 'Litiges devant le tribunal de commerce'] },
+    { no: '02', fr: 'Droit de la famille', ar: 'قانون الأسرة',
+      lead: "Mariage, divorce, garde des enfants, pension alimentaire et successions, traités avec discrétion et humanité.",
+      objet: "Conseiller et représenter les familles dans les moments sensibles : contrat de mariage et gestion des biens, procédures de divorce, garde des enfants, pension alimentaire, filiation et règlement des successions.",
+      cadre: "Le Code de la famille (Moudawana), entré en vigueur en 2004, encadre le mariage, la dissolution du lien conjugal, la garde (hadana), la pension alimentaire (nafaqa), la filiation et les successions. Les affaires sont portées devant les sections de la famille des tribunaux de première instance.",
+      items: ['Divorce et séparation', 'Garde (hadana) et droit de visite', 'Pension alimentaire (nafaqa)', 'Successions et partages'] },
+    { no: '03', fr: 'Droit immobilier', ar: 'القانون العقاري',
+      lead: "Acquisitions, titres fonciers, baux et litiges de copropriété : sécuriser chaque mètre carré.",
+      objet: "Sécuriser les opérations immobilières : vérification des titres et des charges, compromis et actes de vente, ventes en l'état futur d'achèvement, baux d'habitation et commerciaux, litiges entre propriétaires, locataires et promoteurs.",
+      cadre: "Les opérations portent souvent sur des immeubles immatriculés auprès de la Conservation foncière. Les baux d'habitation et à usage professionnel relèvent notamment de la loi n° 67-12, et les baux commerciaux de la loi n° 49-16.",
+      items: ['Vérification de titres fonciers', "Ventes et VEFA", 'Baux d’habitation et commerciaux', 'Copropriété et expulsions'] },
+    { no: '04', fr: 'Droit du travail', ar: 'قانون الشغل',
+      lead: "Contrats, ruptures et contentieux sociaux, pour les salariés comme pour les employeurs.",
+      objet: "Conseiller employeurs et salariés : rédaction des contrats de travail, procédures disciplinaires, ruptures et licenciements, calcul des indemnités, négociation de départs et représentation devant les juridictions sociales.",
+      cadre: "Les relations de travail sont principalement régies par le Code du travail (loi n° 65-99), qui encadre la formation et la rupture du contrat, la procédure de licenciement, les indemnités et les relations collectives.",
+      items: ['Contrats et règlements intérieurs', 'Licenciement et indemnités', 'Négociation de départs', 'Contentieux social'] },
+    { no: '05', fr: 'Droit pénal', ar: 'القانون الجنائي',
+      lead: "Défense des personnes poursuivies et accompagnement des victimes, dès les premières heures.",
+      objet: "Assister les personnes mises en cause et les victimes : conseil dès les premières heures de la procédure, plainte et constitution de partie civile, défense devant les juridictions répressives, voies de recours.",
+      cadre: "La matière est régie par le Code pénal et par le Code de procédure pénale (loi n° 22-01), qui organisent l'enquête, l'instruction, le jugement et les voies de recours, ainsi que les droits de la défense.",
+      items: ['Assistance en enquête', 'Plainte et partie civile', 'Défense à l’audience', 'Appel et recours'] },
+    { no: '06', fr: 'Recouvrement & contentieux', ar: 'التحصيل والمنازعات',
+      lead: "Mises en demeure, injonctions de payer et exécution des décisions : transformer un droit en paiement.",
+      objet: "Recouvrer les créances civiles et commerciales : mise en demeure, procédure d'injonction de payer, chèques impayés, saisies conservatoires et exécution des décisions de justice, jusqu'au paiement effectif.",
+      cadre: "Le recouvrement mobilise le Code de procédure civile (injonction de payer, voies d'exécution) et, pour les chèques et effets de commerce, les dispositions du Code de commerce. Une stratégie amiable précède toujours la voie judiciaire lorsque c'est possible.",
+      items: ['Mise en demeure et négociation', 'Injonction de payer', 'Chèques et effets impayés', 'Saisies et exécution'] },
+  ]
+
+  /* ================= Generative seal ================= */
+  function sealMarkup(seed, uid, ink, bg, live) {
+    const R = mulberry32(seed)
+    const n = [8, 10, 12, 16][Math.floor(R() * 4)]
+    const k = n === 16 ? [5, 7][Math.floor(R() * 2)] : (n === 12 ? 5 : 3)
+    const ticks = [48, 60, 72, 96][Math.floor(R() * 4)]
+    const petals = 5 + Math.floor(R() * 8)
+    const rot = R() * 360
+    const pw = 12 + R() * 16
+    const pr = 50 + R() * 22
+    const D = Math.PI / 180
+    const pt = (r, a) => (Math.cos(a * D) * r).toFixed(2) + ' ' + (Math.sin(a * D) * r).toFixed(2)
+    const star = (r, off) => {
+      let d = 'M' + pt(r, off - 90), i = 0
+      for (let c = 1; c <= n; c++) { i = (i + k) % n; d += ' L' + pt(r, off - 90 + i * 360 / n) }
+      return d + ' Z'
+    }
+    let tk = ''
+    const major = ticks / 12
+    for (let i = 0; i < ticks; i++) { const a = i * 360 / ticks; tk += 'M' + pt(140, a) + ' L' + pt(i % major === 0 ? 125 : 132, a) + ' ' }
+    let pe = ''
+    for (let j = 0; j < petals; j++) { const a = rot + j * 360 / petals; pe += 'M0 0 Q' + pt(pr * .8, a - pw) + ' ' + pt(pr, a) + ' Q' + pt(pr * .8, a + pw) + ' 0 0 ' }
+    const s = `fill="none" stroke="${ink}"`
+    const L = live ? ' class="d" pathLength="1"' : ''
+    const T = live ? ' class="t"' : ''
+    const ring = `CABINET NADIA IDRISSI · AVOCATE · CASABLANCA · ${REF} ·`
+    const markup =
+      `<defs><path id="sp-${uid}" d="M -163 0 A 163 163 0 1 1 163 0 A 163 163 0 1 1 -163 0"/></defs>` +
+      `<g transform="rotate(${(R() * 20 - 10).toFixed(1)})">` +
+      `<circle${L} r="192" ${s} stroke-width="2.2"/>` +
+      `<circle${L} r="185" ${s} stroke-width=".6"/>` +
+      `<circle${L} r="146" ${s} stroke-width="1.2"/>` +
+      `<circle${L} r="140" ${s} stroke-width=".5"/>` +
+      `<text${T} font-family="Inter, Arial, sans-serif" font-size="14" letter-spacing="3" fill="${ink}"><textPath href="#sp-${uid}" xlink:href="#sp-${uid}" textLength="1010" lengthAdjust="spacing">${esc(ring)}</textPath></text>` +
+      `<path${L} d="${tk}" ${s} stroke-width=".8"/>` +
+      `<path${L} d="${star(118, rot)}" ${s} stroke-width="1.1" stroke-linejoin="round"/>` +
+      `<path${L} d="${star(76, rot + 180 / n)}" ${s} stroke-width=".8" stroke-linejoin="round"/>` +
+      `<path${L} d="${pe}" ${s} stroke-width=".7"/>` +
+      `<circle${L} r="22" fill="${bg}" stroke="${ink}" stroke-width="1"/>` +
+      `<text${T} font-family="'Shippori Mincho', serif" font-size="16" text-anchor="middle" dominant-baseline="central" fill="${ink}">N·I</text>` +
+      `</g>`
+    return { markup, meta: { n, k, ticks, petals } }
+  }
+
+  /* ================= Generative document (plate) ================= */
+  function wrap(text, max) {
+    const words = text.split(' '), lines = []
+    let line = ''
+    for (const w of words) {
+      if ((line + ' ' + w).trim().length > max) { lines.push(line.trim()); line = w } else line += ' ' + w
+    }
+    if (line.trim()) lines.push(line.trim())
+    return lines
+  }
+  const PAPER = '#ebe8e1', INK = '#141416', MUTE = '#6e6c68', FIBRE = '#cfcbc2'
+  function docSVG(a, idx, uid) {
+    const seed = (SEED ^ Math.imul(idx + 1, 0x9E3779B1)) >>> 0
+    const R = mulberry32(seed)
+    const ref = REF + '-' + a.no
+    const o = []
+    o.push(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 848" role="img" aria-label="Planche ${a.no} : ${esc(a.fr)}">`)
+    o.push(`<rect width="600" height="848" fill="${PAPER}"/>`)
+    for (let i = 0; i < 70; i++) {
+      const x = R() * 600, y = R() * 848, l = 3 + R() * 12, an = R() * Math.PI
+      o.push(`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x + Math.cos(an) * l).toFixed(1)}" y2="${(y + Math.sin(an) * l).toFixed(1)}" stroke="${FIBRE}" stroke-width=".35"/>`)
+    }
+    o.push(`<rect x="28" y="28" width="544" height="792" fill="none" stroke="${INK}" stroke-width=".7"/>`)
+    o.push(`<rect x="32" y="32" width="536" height="784" fill="none" stroke="${INK}" stroke-width=".25"/>`)
+    const F = 'font-family="Inter, Arial, sans-serif"', S = `font-family="'Shippori Mincho', serif"`, A = `font-family="'Noto Naskh Arabic', serif"`
+    o.push(`<text x="60" y="58" ${F} font-size="6.4" letter-spacing="1.6" fill="${INK}">CABINET NADIA IDRISSI — AVOCATE AU BARREAU DE CASABLANCA</text>`)
+    o.push(`<text x="540" y="58" ${F} font-size="6.4" letter-spacing="1.6" fill="${MUTE}" text-anchor="end">RÉF. ${ref}</text>`)
+    o.push(`<line x1="60" y1="68" x2="540" y2="68" stroke="${INK}" stroke-width=".4"/>`)
+    o.push(`<text x="60" y="122" ${S} font-size="44" fill="${INK}">${a.no}</text>`)
+    o.push(`<text x="540" y="96" ${F} font-size="6" letter-spacing="1.4" fill="${MUTE}" text-anchor="end">PLANCHE ${a.no} / 06</text>`)
+    o.push(`<text x="60" y="166" ${S} font-size="27" fill="${INK}">${esc(a.fr)}</text>`)
+    o.push(`<text x="540" y="166" ${A} font-size="19" fill="${INK}" text-anchor="end">${esc(a.ar)}</text>`)
+    let y = 198
+    for (const ln of wrap(a.lead, 76)) { o.push(`<text x="60" y="${y}" ${S} font-size="10.5" fill="${INK}">${esc(ln)}</text>`); y += 15 }
+    y += 6
+    o.push(`<line x1="60" y1="${y}" x2="540" y2="${y}" stroke="${INK}" stroke-width=".3"/>`)
+    y += 20
+    const arts = [['Objet', a.objet], ['Cadre légal', a.cadre], ['Méthode', METHOD], ['Ce que vous recevez', DELIV]]
+    arts.forEach(([t, body], i) => {
+      o.push(`<text x="60" y="${y}" ${F} font-size="6.2" font-weight="600" letter-spacing="1.3" fill="${INK}">ARTICLE ${i + 1} — ${esc(t.toUpperCase())}</text>`)
+      y += 11
+      for (const ln of wrap(body, 122)) { o.push(`<text x="60" y="${y}" ${F} font-size="6.2" fill="${INK}">${esc(ln)}</text>`); y += 9.2 }
+      y += 10
+    })
+    o.push(`<text x="60" y="${y}" ${F} font-size="6.2" font-weight="600" letter-spacing="1.3" fill="${INK}">ANNEXE — PRESTATIONS HABITUELLES</text>`)
+    y += 12
+    a.items.forEach((it, i) => {
+      o.push(`<text x="60" y="${y}" ${F} font-size="6.2" fill="${MUTE}">${String(i + 1).padStart(2, '0')}</text><text x="78" y="${y}" ${F} font-size="6.2" fill="${INK}">${esc(it)}</text>`)
+      y += 9.6
+    })
+    y += 14
+    o.push(`<text x="60" y="${y}" ${F} font-size="5.6" letter-spacing="1.3" fill="${MUTE}">OBSERVATIONS DU CABINET</text>`)
+    y += 6
+    for (let i = 0; i < 6 && y < 650; i++) { y += 14; o.push(`<line x1="60" y1="${y}" x2="540" y2="${y}" stroke="${FIBRE}" stroke-width=".5"/>`) }
+    o.push(`<text x="60" y="690" ${S} font-size="9" fill="${INK}">Fait à Casablanca, le ${esc(TODAY)}.</text>`)
+    o.push(`<text x="60" y="703" ${F} font-size="5.4" letter-spacing="1.2" fill="${MUTE}">SIGNATURE ET SCEAU DU CABINET</text>`)
+    let sx = 70 + R() * 20, sy = 738
+    let sig = `M${sx.toFixed(1)} ${sy}`
+    for (let i = 0; i < 6; i++) {
+      const nx = sx + 20 + R() * 22, ny = sy + (R() - .5) * 18
+      sig += ` C${(sx + 6 + R() * 10).toFixed(1)} ${(sy - 18 - R() * 14).toFixed(1)} ${(nx - 8 - R() * 8).toFixed(1)} ${(ny + 16 + R() * 12).toFixed(1)} ${nx.toFixed(1)} ${ny.toFixed(1)}`
+      sx = nx; sy = ny
+    }
+    o.push(`<path d="${sig}" fill="none" stroke="${INK}" stroke-width=".9" stroke-linecap="round"/>`)
+    const seal = sealMarkup(seed, uid, INK, PAPER, false)
+    o.push(`<g transform="translate(470 712) scale(.2)" opacity=".86">${seal.markup}</g>`)
+    const fine = "Petites lignes. — Si vous lisez ceci, vous avez pris le temps d'examiner ce document jusqu'au dernier détail : c'est exactement ce que nous faisons pour chacun de vos dossiers. Cette planche est une illustration générée pour la séance " + REF + " ; elle ne constitue ni un contrat, ni une consultation, ni un avis juridique. Chaque situation appelle une analyse individuelle des faits et des pièces."
+    y = 774
+    for (const ln of wrap(fine, 220)) { o.push(`<text x="60" y="${y}" ${F} font-size="3.4" fill="${MUTE}">${esc(ln)}</text>`); y += 4.8 }
+    o.push(`<line x1="60" y1="796" x2="540" y2="796" stroke="${INK}" stroke-width=".3"/>`)
+    o.push(`<text x="60" y="808" ${F} font-size="5" letter-spacing="1.2" fill="${MUTE}">ILLUSTRATION — NE CONSTITUE PAS UN AVIS JURIDIQUE</text>`)
+    o.push(`<text x="540" y="808" ${F} font-size="5" letter-spacing="1.2" fill="${MUTE}" text-anchor="end">PAGE 1 / 1</text>`)
+    o.push(`<text transform="translate(46 520) rotate(-90)" ${F} font-size="4.4" letter-spacing="1.4" fill="${MUTE}">SÉANCE ${REF} · GRAINE 0x${SEED.toString(16).toUpperCase().padStart(8, '0')}</text>`)
+    o.push('</svg>')
+    return o.join('')
+  }
+
+  /* ================= Plates grid + form options ================= */
+  const platesEl = $('#plates')
+  platesEl.innerHTML = AREAS.map((a, i) => `
+    <button class="plate rv" type="button" data-i="${i}" aria-label="Inspecter la planche ${a.no} : ${esc(a.fr)}">
+      <div class="paper">${docSVG(a, i, 'c' + i)}</div>
+      <div class="cap"><span class="no">PL. ${a.no}</span><h3>${esc(a.fr)}</h3><span class="ar" lang="ar">${esc(a.ar)}</span><span class="go">Inspecter à la loupe →</span></div>
+    </button>`).join('')
+  $('#f-area').innerHTML = '<option value="">Sélectionnez un domaine</option>' + AREAS.map(a => `<option>${esc(a.fr)}</option>`).join('') + '<option>Autre</option>'
+
+  /* ================= Live seal ================= */
+  const sealStage = $('#seal-stage')
+  const sealSeed = (SEED ^ 0xA5A5A5A5) >>> 0
+  const live = sealMarkup(sealSeed, 'live', '#e8e6e3', '#09090b', true)
+  function drawSeal() {
+    sealStage.innerHTML = `<svg class="seal-live" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-200 -200 400 400" role="img" aria-label="Sceau génératif de la séance ${REF}">${live.markup}</svg>`
+    sealStage.querySelectorAll('.d').forEach((el, i) => { el.style.animationDelay = (i * .14) + 's' })
+  }
+  let sealDrawn = false
+  new IntersectionObserver((es, ob) => { if (es[0].isIntersecting && !sealDrawn) { sealDrawn = true; drawSeal(); ob.disconnect() } }, { threshold: .3 }).observe(sealStage)
+  const m = live.meta
+  $('#seal-meta').innerHTML = [
+    ['Séance', REF], ['Graine', '0x' + SEED.toString(16).toUpperCase().padStart(8, '0')],
+    ['Étoile', `{${m.n}/${m.k}}`], ['Graduations', m.ticks], ['Pétales', m.petals], ['Tracé le', TODAY]
+  ].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')
+  $('#seal-redraw').addEventListener('click', drawSeal)
+  $('#seal-dl').addEventListener('click', () => {
+    const exp = sealMarkup(sealSeed, 'export', '#e8e6e3', '#09090b', false)
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-200 -200 400 400" width="1000" height="1000"><rect x="-200" y="-200" width="400" height="400" fill="#09090b"/>${exp.markup}</svg>`
+    const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }))
+    const link = document.createElement('a')
+    link.href = url; link.download = `sceau-${REF}.svg`
+    document.body.appendChild(link); link.click(); link.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  })
+
+  /* ================= Contact form (no backend) ================= */
+  $('#form').addEventListener('submit', e => {
+    e.preventDefault()
+    const f = e.target, note = $('#form-note')
+    if (!f.checkValidity()) { note.textContent = 'Merci de compléter les champs et d’accepter la mention de confidentialité.'; return }
+    note.textContent = 'Merci. Votre demande a bien été notée ; le cabinet vous recontactera sous 48 heures ouvrées.'
+    f.reset()
+  })
+
+  /* ================= Smooth scroll (Lenis) ================= */
+  let lenis = null
+  function initLenis() {
+    if (lenis || reduceMotion || !window.Lenis) return
+    lenis = new window.Lenis({ lerp: 0.085, smoothWheel: true })
+  }
+  window.addEventListener('load', initLenis)
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'), el = id === '#top' ? document.body : document.querySelector(id)
+    if (!el) return
+    e.preventDefault()
+    if (lenis) lenis.scrollTo(id === '#top' ? 0 : el, { offset: -20, duration: 1.6 })
+    else (id === '#top' ? window.scrollTo({ top: 0, behavior: 'smooth' }) : el.scrollIntoView({ behavior: 'smooth' }))
+  }))
+
+  /* ================= Reveal + nav ================= */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .12, rootMargin: '0px 0px -6% 0px' })
+  document.querySelectorAll('.rv').forEach(el => io.observe(el))
+  const nav = $('#nav')
+  addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 60), { passive: true })
+  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready')))
+
+  /* ================= Inspection modal + loupe ================= */
+  const modal = $('#modal'), mDoc = $('#m-doc'), loupe = $('#loupe'), lInner = $('#loupe-inner')
+  let current = 0, zoom = 3, lastFocus = null, closeTimer = 0
+  function fill(i) {
+    current = (i + AREAS.length) % AREAS.length
+    const a = AREAS[current]
+    mDoc.querySelectorAll(':scope > svg').forEach(s => s.remove())
+    mDoc.insertAdjacentHTML('afterbegin', docSVG(a, current, 'm'))
+    lInner.innerHTML = docSVG(a, current, 'l')
+    $('#m-no').textContent = a.no
+    $('#m-count').textContent = `${a.no} / 06 — ${REF}`
+    $('#m-title').textContent = a.fr
+    $('#m-ar').textContent = a.ar
+    $('#m-lead').textContent = a.lead
+    $('#m-items').innerHTML = a.items.map(t => `<li>${esc(t)}</li>`).join('')
+    sizeLoupe()
+  }
+  function sizeLoupe() { lInner.style.width = (mDoc.clientWidth * zoom) + 'px'; $('#m-zoom').textContent = zoom.toFixed(1) }
+  function openModal(i) {
+    clearTimeout(closeTimer)
+    lastFocus = document.activeElement
+    modal.hidden = false
+    fill(i)
+    requestAnimationFrame(() => { modal.classList.add('open'); sizeLoupe() })
+    if (lenis) lenis.stop()
+    document.documentElement.style.overflow = 'hidden'
+    $('#m-close').focus()
+  }
+  function closeModal() {
+    modal.classList.remove('open')
+    loupe.classList.remove('on')
+    closeTimer = setTimeout(() => { modal.hidden = true }, 700)
+    if (lenis) lenis.start()
+    document.documentElement.style.overflow = ''
+    if (lastFocus) lastFocus.focus()
+  }
+  platesEl.addEventListener('click', e => { const b = e.target.closest('.plate'); if (b) openModal(+b.dataset.i) })
+  modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeModal() })
+  $('#m-prev').addEventListener('click', () => fill(current - 1))
+  $('#m-next').addEventListener('click', () => fill(current + 1))
+  let lp = { x: 0, y: 0 }
+  function moveLoupe(x, y) {
+    lp = { x, y }
+    const r = mDoc.getBoundingClientRect(), L = loupe.offsetWidth
+    const cx = Math.max(0, Math.min(r.width, x - r.left)), cy = Math.max(0, Math.min(r.height, y - r.top))
+    loupe.style.transform = `translate(${cx - L / 2}px, ${cy - L / 2}px)`
+    lInner.style.transform = `translate(${-(cx * zoom - L / 2)}px, ${-(cy * zoom - L / 2)}px)`
+    $('#m-coord').textContent = `x ${(cx / r.width * 210).toFixed(1)} mm · y ${(cy / r.height * 297).toFixed(1)} mm`
+  }
+  mDoc.addEventListener('pointerenter', e => { loupe.classList.add('on'); moveLoupe(e.clientX, e.clientY) })
+  mDoc.addEventListener('pointerdown', e => { loupe.classList.add('on'); moveLoupe(e.clientX, e.clientY) })
+  mDoc.addEventListener('pointermove', e => moveLoupe(e.clientX, e.clientY))
+  mDoc.addEventListener('pointerleave', () => loupe.classList.remove('on'))
+  mDoc.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') loupe.classList.remove('on') })
+  function setZoom(z) { zoom = Math.max(1.5, Math.min(8, z)); sizeLoupe(); moveLoupe(lp.x, lp.y) }
+  mDoc.addEventListener('wheel', e => { e.preventDefault(); setZoom(zoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12)) }, { passive: false })
+  addEventListener('keydown', e => {
+    if (modal.hidden) return
+    if (e.key === 'Escape') closeModal()
+    else if (e.key === 'ArrowRight') fill(current + 1)
+    else if (e.key === 'ArrowLeft') fill(current - 1)
+    else if (e.key === '+' || e.key === '=') setZoom(zoom * 1.2)
+    else if (e.key === '-') setZoom(zoom / 1.2)
+    else if (e.key === 'Tab') {
+      const f = [...modal.querySelectorAll('button')].filter(b => b.offsetParent)
+      if (!f.length) return
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus() }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus() }
+    }
+  })
+  addEventListener('resize', () => { if (!modal.hidden) sizeLoupe() })
+
+  /* ================= Simplex noise (JS, for ribbons) ================= */
+  const noise3 = (() => {
+    const g = [[1,1,0],[-1,1,0],[1,-1,0],[-1,-1,0],[1,0,1],[-1,0,1],[1,0,-1],[-1,0,-1],[0,1,1],[0,-1,1],[0,1,-1],[0,-1,-1]]
+    const p = new Uint8Array(256); for (let i = 0; i < 256; i++) p[i] = i
+    const rnd = mulberry32(20260)
+    for (let i = 255; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = p[i]; p[i] = p[j]; p[j] = t }
+    const perm = new Uint8Array(512), pm = new Uint8Array(512)
+    for (let i = 0; i < 512; i++) { perm[i] = p[i & 255]; pm[i] = perm[i] % 12 }
+    const F3 = 1 / 3, G3 = 1 / 6
+    const c = (t, gi, x, y, z) => { if (t < 0) return 0; t *= t; const q = g[gi]; return t * t * (q[0] * x + q[1] * y + q[2] * z) }
+    return (x, y, z) => {
+      const s = (x + y + z) * F3, i = Math.floor(x + s), j = Math.floor(y + s), k = Math.floor(z + s)
+      const t = (i + j + k) * G3, x0 = x - (i - t), y0 = y - (j - t), z0 = z - (k - t)
+      let i1, j1, k1, i2, j2, k2
+      if (x0 >= y0) {
+        if (y0 >= z0) { i1 = 1; j1 = 0; k1 = 0; i2 = 1; j2 = 1; k2 = 0 }
+        else if (x0 >= z0) { i1 = 1; j1 = 0; k1 = 0; i2 = 1; j2 = 0; k2 = 1 }
+        else { i1 = 0; j1 = 0; k1 = 1; i2 = 1; j2 = 0; k2 = 1 }
+      } else {
+        if (y0 < z0) { i1 = 0; j1 = 0; k1 = 1; i2 = 0; j2 = 1; k2 = 1 }
+        else if (x0 < z0) { i1 = 0; j1 = 1; k1 = 0; i2 = 0; j2 = 1; k2 = 1 }
+        else { i1 = 0; j1 = 1; k1 = 0; i2 = 1; j2 = 1; k2 = 0 }
+      }
+      const x1 = x0 - i1 + G3, y1 = y0 - j1 + G3, z1 = z0 - k1 + G3
+      const x2 = x0 - i2 + 2 * G3, y2 = y0 - j2 + 2 * G3, z2 = z0 - k2 + 2 * G3
+      const x3 = x0 - 1 + 3 * G3, y3 = y0 - 1 + 3 * G3, z3 = z0 - 1 + 3 * G3
+      const ii = i & 255, jj = j & 255, kk = k & 255
+      return 32 * (
+        c(.6 - x0 * x0 - y0 * y0 - z0 * z0, pm[ii + perm[jj + perm[kk]]], x0, y0, z0) +
+        c(.6 - x1 * x1 - y1 * y1 - z1 * z1, pm[ii + i1 + perm[jj + j1 + perm[kk + k1]]], x1, y1, z1) +
+        c(.6 - x2 * x2 - y2 * y2 - z2 * z2, pm[ii + i2 + perm[jj + j2 + perm[kk + k2]]], x2, y2, z2) +
+        c(.6 - x3 * x3 - y3 * y3 - z3 * z3, pm[ii + 1 + perm[jj + 1 + perm[kk + 1]]], x3, y3, z3))
+    }
+  })()
+
+  /* ================= Pointer state ================= */
+  const P = { x: innerWidth * .5, y: innerHeight * .5, vx: 0, vy: 0, lx: null, ly: null, energy: 0 }
+  addEventListener('pointermove', e => {
+    if (P.lx !== null) { P.vx += (e.clientX - P.lx); P.vy += (e.clientY - P.ly) }
+    P.lx = P.x = e.clientX; P.ly = P.y = e.clientY
+  }, { passive: true })
+
+  /* ================= WebGL Simplex-noise veil ================= */
+  const gl = (() => {
+    const c = $('#gl')
+    const ctx = c.getContext('webgl', { antialias: false, alpha: false, depth: false })
+    if (!ctx) return null
+    const vs = 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }'
+    const fs = `precision highp float;
+uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse; uniform float uScroll;
+vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
+vec4 mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}
+vec4 permute(vec4 x){return mod289(((x*34.0)+1.0)*x);}
+vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}
+float snoise(vec3 v){
+  const vec2 C=vec2(1.0/6.0,1.0/3.0); const vec4 D=vec4(0.0,0.5,1.0,2.0);
+  vec3 i=floor(v+dot(v,C.yyy)); vec3 x0=v-i+dot(i,C.xxx);
+  vec3 g=step(x0.yzx,x0.xyz); vec3 l=1.0-g; vec3 i1=min(g.xyz,l.zxy); vec3 i2=max(g.xyz,l.zxy);
+  vec3 x1=x0-i1+C.xxx; vec3 x2=x0-i2+C.yyy; vec3 x3=x0-D.yyy;
+  i=mod289(i);
+  vec4 p=permute(permute(permute(i.z+vec4(0.0,i1.z,i2.z,1.0))+i.y+vec4(0.0,i1.y,i2.y,1.0))+i.x+vec4(0.0,i1.x,i2.x,1.0));
+  float n_=0.142857142857; vec3 ns=n_*D.wyz-D.xzx;
+  vec4 j=p-49.0*floor(p*ns.z*ns.z); vec4 x_=floor(j*ns.z); vec4 y_=floor(j-7.0*x_);
+  vec4 x=x_*ns.x+ns.yyyy; vec4 y=y_*ns.x+ns.yyyy; vec4 h=1.0-abs(x)-abs(y);
+  vec4 b0=vec4(x.xy,y.xy); vec4 b1=vec4(x.zw,y.zw);
+  vec4 s0=floor(b0)*2.0+1.0; vec4 s1=floor(b1)*2.0+1.0; vec4 sh=-step(h,vec4(0.0));
+  vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy; vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+  vec3 p0=vec3(a0.xy,h.x); vec3 p1=vec3(a0.zw,h.y); vec3 p2=vec3(a1.xy,h.z); vec3 p3=vec3(a1.zw,h.w);
+  vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
+  p0*=norm.x; p1*=norm.y; p2*=norm.z; p3*=norm.w;
+  vec4 m=max(0.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0); m=m*m;
+  return 42.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
+}
+void main(){
+  vec2 uv = gl_FragCoord.xy / uRes;
+  vec2 p = (gl_FragCoord.xy - 0.5*uRes) / uRes.y;
+  float t = uTime * 0.035;
+  float n = snoise(vec3(p*1.1, t))*0.5 + snoise(vec3(p*2.4+3.1, t*1.3))*0.25 + snoise(vec3(p*5.2-7.4, t*1.9))*0.125;
+  float flow = snoise(vec3(p.x*0.7 + n*0.7, p.y*2.6 + uScroll*1.4, t*0.6));
+  float veil = smoothstep(0.25, 0.95, flow)*0.55 + (n*0.5+0.5)*0.4;
+  vec2 m = (uMouse - 0.5*uRes) / uRes.y;
+  float md = length(p - m);
+  veil += 0.35*exp(-md*md*5.0);
+  float vig = clamp(1.0 - 0.75*length(uv - 0.5), 0.0, 1.0);
+  vec3 ink = vec3(0.035, 0.035, 0.043);
+  gl_FragColor = vec4(ink + vec3(0.05, 0.05, 0.056)*veil*vig, 1.0);
+}`
+    const sh = (type, src) => { const s = ctx.createShader(type); ctx.shaderSource(s, src); ctx.compileShader(s); if (!ctx.getShaderParameter(s, ctx.COMPILE_STATUS)) { console.warn(ctx.getShaderInfoLog(s)); return null } return s }
+    const v = sh(ctx.VERTEX_SHADER, vs), f = sh(ctx.FRAGMENT_SHADER, fs)
+    if (!v || !f) return null
+    const prog = ctx.createProgram(); ctx.attachShader(prog, v); ctx.attachShader(prog, f); ctx.linkProgram(prog)
+    if (!ctx.getProgramParameter(prog, ctx.LINK_STATUS)) return null
+    ctx.useProgram(prog)
+    const buf = ctx.createBuffer(); ctx.bindBuffer(ctx.ARRAY_BUFFER, buf)
+    ctx.bufferData(ctx.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), ctx.STATIC_DRAW)
+    const loc = ctx.getAttribLocation(prog, 'p'); ctx.enableVertexAttribArray(loc); ctx.vertexAttribPointer(loc, 2, ctx.FLOAT, false, 0, 0)
+    const U = { res: ctx.getUniformLocation(prog, 'uRes'), time: ctx.getUniformLocation(prog, 'uTime'), mouse: ctx.getUniformLocation(prog, 'uMouse'), scroll: ctx.getUniformLocation(prog, 'uScroll') }
+    const SCALE = 0.5
+    const size = () => { c.width = Math.ceil(innerWidth * SCALE); c.height = Math.ceil(innerHeight * SCALE); ctx.viewport(0, 0, c.width, c.height) }
+    size(); addEventListener('resize', size)
+    const sm = { x: P.x, y: P.y }
+    return (t, scroll) => {
+      sm.x += (P.x - sm.x) * .05; sm.y += (P.y - sm.y) * .05
+      ctx.uniform2f(U.res, c.width, c.height)
+      ctx.uniform1f(U.time, t)
+      ctx.uniform2f(U.mouse, sm.x * SCALE, (innerHeight - sm.y) * SCALE)
+      ctx.uniform1f(U.scroll, scroll)
+      ctx.drawArrays(ctx.TRIANGLES, 0, 3)
+    }
+  })()
+
+  /* ================= Generative Bezier ribbons of light ================= */
+  const rib = $('#ribbons'), rc = rib.getContext('2d')
+  let W = 0, H = 0
+  function sizeRib() { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; rib.width = W * d; rib.height = H * d; rc.setTransform(d, 0, 0, d, 0, 0) }
+  sizeRib(); addEventListener('resize', sizeRib)
+  const RIBBONS = [
+    { y: .30, amp: .16, freq: .85, width: 46, twist: 1.1, strands: 18, speed: .045, seed: 1.7, alpha: .085 },
+    { y: .56, amp: .20, freq: .62, width: 70, twist: .8, strands: 22, speed: .035, seed: 4.2, alpha: .065 },
+    { y: .74, amp: .12, freq: 1.10, width: 28, twist: 1.6, strands: 12, speed: .06, seed: 7.9, alpha: .09 },
+    { y: .42, amp: .24, freq: .45, width: 90, twist: .6, strands: 16, speed: .025, seed: 11.3, alpha: .04 },
+  ]
+  const SEG = 30, SIG = 150
+  function drawRibbons(t, scroll) {
+    rc.clearRect(0, 0, W, H)
+    rc.globalCompositeOperation = 'lighter'
+    rc.lineWidth = .65
+    P.vx *= .9; P.vy *= .9
+    const sp = Math.hypot(P.vx, P.vy)
+    P.energy += (Math.min(1, sp / 80) - P.energy) * .04
+    const vx = Math.max(-120, Math.min(120, P.vx)), vy = Math.max(-120, Math.min(120, P.vy))
+    for (const r of RIBBONS) {
+      const base = H * r.y - scroll * H * .18 * (r.seed % 2 ? 1 : -1)
+      for (let s = 0; s < r.strands; s++) {
+        const k = s / (r.strands - 1) - .5
+        rc.beginPath()
+        let px = 0, py = 0
+        for (let i = 0; i <= SEG; i++) {
+          const u = i / SEG
+          let x = -.1 * W + u * 1.2 * W
+          const n = noise3(u * r.freq + r.seed, t * r.speed, r.seed * 2.3)
+          let y = base + H * n * r.amp * (1 + P.energy * .8)
+          const tw = Math.sin(u * Math.PI * 2 * r.twist + t * .22 + r.seed * 3 + noise3(u * 2, t * .05, r.seed) * 2)
+          y += k * r.width * tw * (1 + P.energy * .6)
+          const dx = x - P.x, dy = y - P.y
+          const fall = Math.exp(-(dx * dx + dy * dy) / (2 * SIG * SIG))
+          x += vx * fall * 1.6
+          y += vy * fall * 2.4
+          if (i === 0) rc.moveTo(x, y)
+          else rc.quadraticCurveTo(px, py, (px + x) / 2, (py + y) / 2)
+          px = x; py = y
+        }
+        rc.lineTo(px, py)
+        const edge = 1 - Math.abs(k) * 1.5
+        rc.strokeStyle = `rgba(236,234,230,${(r.alpha * (.35 + .65 * Math.max(0, edge)) * (1 + P.energy * .9)).toFixed(4)})`
+        rc.stroke()
+      }
+    }
+    rc.globalCompositeOperation = 'source-over'
+  }
+
+  /* ================= Main loop ================= */
+  const t0 = performance.now()
+  function frame(now) {
+    const t = (now - t0) / 1000
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight)
+    const scroll = scrollY / max
+    if (lenis) lenis.raf(now)
+    if (gl) gl(t, scroll)
+    drawRibbons(t, scroll)
+    if (!reduceMotion) requestAnimationFrame(frame)
+  }
+  requestAnimationFrame(frame)
+  if (reduceMotion) addEventListener('resize', () => requestAnimationFrame(frame))
+})()
+</script>
+</body>
+</html>
