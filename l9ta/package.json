@@ -1,0 +1,9 @@
+{
+  "name": "l9ta",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Studio personnel: tsawer o vidéos b OpenRouter",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node start.js", "test": "node --test" }
+}

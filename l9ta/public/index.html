@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ary-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L9ta</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header>
+  <h1><span lang="ary" dir="rtl">لقطة</span> L9ta</h1>
+  <nav aria-label="Lpages">
+    <button type="button" data-tab="image">Tsawer</button>
+    <button type="button" data-tab="video">Vidéo</button>
+    <button type="button" data-tab="gallery">Galerie</button>
+  </nav>
+  <button type="button" id="openSettings" class="status"></button>
+</header>
+
+<main id="studio">
+  <section class="set" aria-label="L9ta">
+    <div class="roll" aria-hidden="true"></div>
+    <div class="paper" aria-hidden="true"></div>
+    <div id="stage" aria-live="polite"></div>
+  </section>
+  <div id="actions" hidden></div>
+
+  <form id="dock">
+    <fieldset class="swatches"><legend>Style</legend><div id="styles"></div></fieldset>
+    <fieldset class="moves" id="movesBox" hidden><legend>Caméra</legend><div id="moves"></div></fieldset>
+    <div class="write">
+      <label for="prompt" class="sr">Chno bghiti tchof</label>
+      <textarea id="prompt" rows="2" maxlength="5000" placeholder="Kteb chno bghiti tchof"></textarea>
+      <div id="attached" hidden><img alt="Tswira li ghadi nbdaw biha"><button type="button" id="detach">7eyyed</button></div>
+      <button type="button" id="attach">Zid tswira</button>
+      <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+    </div>
+    <div class="controls loading">
+      <label class="wide">Modèle <select id="model"></select></label>
+      <label>Format <select id="ratio"></select></label>
+      <label>Résolution <select id="resolution"></select></label>
+      <label>Qualité <select id="quality"></select></label>
+      <label>Lmodda <select id="duration"></select></label>
+      <label class="check"><input type="checkbox" id="audio" checked> Sout</label>
+      <div class="go">
+        <p id="price" aria-live="polite"></p>
+        <button type="submit" id="generate" disabled>Generate</button>
+      </div>
+    </div>
+    <label class="check accept" id="acceptBox" hidden><input type="checkbox" id="accept"> Fhemt belli taman ma m3roufch 9bl, o bghit nkemmel</label>
+    <p id="error" role="alert" hidden></p>
+  </form>
+</main>
+
+<main id="gallery" hidden>
+  <div id="sheet"></div>
+</main>
+
+<dialog id="settings" aria-labelledby="settingsTitle">
+  <form method="dialog" id="settingsForm">
+    <h2 id="settingsTitle">Settings</h2>
+    <p id="keyState"></p>
+    <label for="key">API key dyal OpenRouter</label>
+    <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-or-...">
+    <p class="hint">L key katb9a f had l PC, f dossier <b>data</b>. Ma tsiftha l 7ta wa7d.</p>
+    <label for="limit">Limite dyal lmasrouf f nhar ($)</label>
+    <input id="limit" type="number" min="0" max="1000" step="0.5">
+    <p id="usedToday" class="hint"></p>
+    <p id="settingsError" role="alert" hidden></p>
+    <div class="row">
+      <button type="button" id="removeKey">7eyyed l key</button>
+      <button type="button" id="closeSettings">Sedd</button>
+      <button type="submit" id="saveSettings">Sejjel</button>
+    </div>
+  </form>
+</dialog>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
