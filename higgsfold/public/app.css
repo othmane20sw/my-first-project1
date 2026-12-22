@@ -153,6 +153,8 @@ dialog [role=alert]{color:#a8232c}
 .hint{color:#48636a;font-size:15px}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
 .row button:not(.primary){border:0;background:none;padding:10px 4px;text-decoration:underline;text-underline-offset:3px}
+.drop{display:block;border:0;background:none;padding:2px 0;text-decoration:underline;text-underline-offset:3px;font-size:15px}
+dialog label{display:block;margin-top:14px}
 #closeSettings{margin-left:auto}
 
 @media (max-width:760px){

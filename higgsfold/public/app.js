@@ -23,6 +23,8 @@ async function api(path, body) {
   return d;
 }
 const showError = (id, m) => { $(id).textContent = m || ''; $(id).hidden = !m; };
+const anyKey = () => state.hasKey || state.hasFal;
+const keyed = (m) => (m?.via === 'fal' ? state.hasFal : state.hasKey);
 const model = () => models.find((m) => m.id === $('model').value);
 
 // ---------- Lmenus ----------
@@ -63,7 +65,7 @@ const form = () => {
 let priceRun = 0; let priceWait;
 function askPrice() {
   clearTimeout(priceWait); const run = ++priceRun; price = null; drawPrice('Kan7sbo taman');
-  if (model()) { chosen[kind] = form(); store('chosen', chosen); }
+  if (model()) { chosen[kind] = form(); store('chosen', chosen); $('ratio').closest('label').hidden = !model().ratios.length || !!(picture && model().ratioFromImage); }
   priceWait = setTimeout(async () => {
     if (!model()) return;
     try { const p = await api('/api/estimate', { ...form(), hasImage: !!picture }); if (run === priceRun) { price = p; drawPrice(); } }
@@ -72,13 +74,15 @@ function askPrice() {
 }
 function drawPrice(message) {
   const unknown = !!price && price.usd === null;
-  $('acceptBox').hidden = !(unknown && state.hasKey);
+  $('acceptBox').hidden = !(unknown && keyed(model()));
   if (!unknown) $('accept').checked = false;
   const ready = !!price && !sending;
   $('generate').disabled = !ready;
   if (!price) { $('price').replaceChildren(el('small', { textContent: message || '' })); return; }
   const text = unknown ? 'Ma m3roufch 9bl' : `${price.kind === 'max' ? '7tta l ' : '~'}${money(price.usd)}`;
-  $('price').replaceChildren(...(state.hasKey
+  $('price').replaceChildren(...(anyKey() && !keyed(model())
+    ? [el('b', { textContent: text }), el('small', { textContent: `Khass key dyal ${model()?.via === 'fal' ? 'fal.ai' : 'OpenRouter'} f Settings` })]
+    : anyKey()
     ? [el('b', { textContent: text }), el('small', { textContent: `Lyoum: ${money(state.usedToday)} mn ${money(state.dailyLimit)}` })]
     : [el('b', { textContent: 'Démo: $0' }), el('small', { textContent: unknown ? 'B l key: taman ma m3roufch 9bl' : `B l key: ${text}` })]));
 }
@@ -179,7 +183,7 @@ function setTab(t, show = null, keepPicture = false) {
 }
 function update(s) {
   state = s;
-  $('openSettings').textContent = s.hasKey ? `Settings, lyoum ${money(s.usedToday)}` : 'Démo: 7ett l key';
+  $('openSettings').textContent = s.hasKey || s.hasFal ? `Settings, lyoum ${money(s.usedToday)}` : 'Démo: 7ett l key';
   if (price) drawPrice(); drawStage(); if (tab === 'gallery') drawSheet();
   clearTimeout(timer); if (s.items.some((i) => i.status === 'pending')) timer = setTimeout(refresh, 1500);
 }
@@ -219,8 +223,8 @@ for (const b of document.querySelectorAll('[data-tab]')) b.onclick = () => setTa
 
 // ---------- Settings ----------
 function drawSettings(extra = '') {
-  $('keyState').textContent = extra || (state.hasKey ? 'L key m7touta. Tsawer o vidéos ghadi ytkhelso mn OpenRouter.' : 'Daba nta f démo: rsoma d\'exemple, bla flous. 7ett l key bach tkhdm b AI.');
-  $('removeKey').hidden = !state.hasKey; $('limit').value = state.dailyLimit; $('key').value = ''; showError('settingsError');
+  $('keyState').textContent = extra || (anyKey() ? `Key m7touta: ${[state.hasKey && 'OpenRouter', state.hasFal && 'fal.ai (Kling)'].filter(Boolean).join(', ')}.` : 'Daba nta f démo: rsoma d\'exemple, bla flous. 7ett l key bach tkhdm b AI.');
+  $('removeKey').hidden = !state.hasKey; $('limit').value = state.dailyLimit; $('key').value = ''; $('removeFalKey').hidden = !state.hasFal; $('falKey').value = ''; showError('settingsError');
   $('usedToday').textContent = `Lyoum tkhser ${money(state.usedToday)}. Mlli twsel limite, l'app kat7bes.`;
 }
 $('openSettings').onclick = () => { drawSettings(); $('settings').showModal(); };
@@ -228,12 +232,12 @@ $('closeSettings').onclick = () => $('settings').close();
 $('settingsForm').onsubmit = async (e) => {
   e.preventDefault(); $('saveSettings').disabled = true;
   try {
-    const s = await api('/api/settings', { key: $('key').value || undefined, dailyLimit: $('limit').value === '' ? undefined : Number($('limit').value) });
-    const withKey = !!$('key').value; update(s); drawSettings(withKey ? `L key khddama.${typeof s.remaining === 'number' ? ` B9a fiha ${money(s.remaining)}.` : ' Ma 3ndhach limite f OpenRouter: 7sen dir liha wa7da.'}` : 'Tsejjel.');
+    const s = await api('/api/settings', { key: $('key').value || undefined, falKey: $('falKey').value || undefined, dailyLimit: $('limit').value === '' ? undefined : Number($('limit').value) });
+    const withKey = !!$('key').value; const withFal = !!$('falKey').value; update(s); drawSettings(withFal && !withKey ? 'L key dyal fal.ai t9eblat. Kling 4.5 wajd.' : withKey ? `L key khddama.${typeof s.remaining === 'number' ? ` B9a fiha ${money(s.remaining)}.` : ' Ma 3ndhach limite f OpenRouter: 7sen dir liha wa7da.'}` : 'Tsejjel.');
   } catch (x) { showError('settingsError', x.message); }
   $('saveSettings').disabled = false;
 };
-$('removeKey').onclick = async () => { if (!confirm('T7eyyed l key mn had l PC?')) return; try { update(await api('/api/settings', { removeKey: true })); drawSettings(); } catch (x) { showError('settingsError', x.message); } };
+for (const id of ['removeKey', 'removeFalKey']) $(id).onclick = async () => { if (!confirm('T7eyyed l key mn had l PC?')) return; try { update(await api('/api/settings', { [id]: true })); drawSettings(); } catch (x) { showError('settingsError', x.message); } };
 
 // ---------- Lbdya ----------
 const pickStyle = (id) => { setStyle(id); radios($('styles'), STYLES, 'style', style, setStyle); };
@@ -259,6 +263,7 @@ async function drawCosts() {
     ['bytedance-seed/seedream-5-5', 'Tswira, 1K', { ratio: '1:1', resolution: '1K' }],
     ['black-forest-labs/flux-3-1-image', 'Tswira, 1K, qualité sghira', { ratio: '1:1', resolution: '1K', quality: 'low' }],
     ['google/veo-3.1-lite', 'Vidéo, 4s, 720p, b sout', { ratio: '16:9', resolution: '720p', duration: 4, audio: true }],
+    ['kling/v4.5-preview', 'Vidéo, 4s, 1080p', { ratio: '16:9', resolution: '1080p', duration: 4 }],
     ['google/veo-3.1', 'Vidéo, 4s, 720p, b sout', { ratio: '16:9', resolution: '720p', duration: 4, audio: true }],
   ];
   const got = await Promise.all(rows.map(async ([id, what, q]) => {

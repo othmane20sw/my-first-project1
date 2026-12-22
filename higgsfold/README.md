@@ -15,6 +15,15 @@ L'app katbda f **démo**: rsoma d'exemple, bla key o bla flous. Machi natija dya
 1. Sayeb key jdida f https://openrouter.ai/settings/keys o dir liha limite sghira.
 2. F l'app: **Settings**, lse9 l key, o khtar limite dyal nhar.
 
+## Kling 4.5
+Kling ma kaynch f OpenRouter. Kaydoz mn **fal.ai**, b key o credit dyalo:
+1. Sayeb compte f https://fal.ai, zid credit f https://fal.ai/dashboard/billing
+2. Sayeb key f https://fal.ai/dashboard/keys (permission **API** kafya).
+3. L'app: **Settings**, lse9ha f "API key dyal fal.ai".
+
+Bda b **480p** (draft, rkhis) bach tjerreb lfikra, mn b3d **1080p**. Mn 3 l 45 tanya. Ila zedti tswira, format kayji mnha.
+fal.ai ma kaygolch ch7al khda f jawab: l'app katsejjel taman t9ribi. Taman l7a9i9i f dashboard dyalhom.
+
 ## Mzyan t3ref
 - L key o tsawer o vidéos kayb9aw f dossier `data`. Ma tsiftch had dossier l 7ta wa7d.
 - Taman li kayban 9bl Generate t9ribi. Taman l7a9i9i kaytsejjel mn b3d.

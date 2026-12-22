@@ -61,7 +61,7 @@
   <section class="costs">
     <div>
       <h2>Taman kayban 9bl</h2>
-      <p>Katkhelles nichan l OpenRouter 3la kol l9ta. Nta li kat7edded ch7al f nhar, o l'app kat7bes mlli twsel.</p>
+      <p>Katkhelles nichan l OpenRouter (wla fal.ai f Kling) 3la kol l9ta. Nta li kat7edded ch7al f nhar, o l'app kat7bes mlli twsel.</p>
     </div>
     <table><caption class="sr">Mital dyal tamanat</caption><tbody id="costs"></tbody></table>
   </section>
@@ -113,13 +113,16 @@
     <p id="keyState"></p>
     <label for="key">API key dyal OpenRouter</label>
     <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-or-...">
-    <p class="hint">L key katb9a f had l PC, f dossier <b>data</b>. Ma tsiftha l 7ta wa7d.</p>
+    <button type="button" id="removeKey" class="drop">7eyyed l key dyal OpenRouter</button>
+    <label for="falKey">API key dyal fal.ai (ghir l Kling 4.5)</label>
+    <input id="falKey" type="password" autocomplete="off" spellcheck="false" placeholder="id:secret">
+    <button type="button" id="removeFalKey" class="drop">7eyyed l key dyal fal.ai</button>
+    <p class="hint">Les keys kayb9aw f had l PC, f dossier <b>data</b>. Ma tsifthom l 7ta wa7d.</p>
     <label for="limit">Limite dyal lmasrouf f nhar ($)</label>
     <input id="limit" type="number" min="0" max="1000" step="0.5">
     <p id="usedToday" class="hint"></p>
     <p id="settingsError" role="alert" hidden></p>
     <div class="row">
-      <button type="button" id="removeKey">7eyyed l key</button>
       <button type="button" id="closeSettings">Sedd</button>
       <button type="submit" id="saveSettings" class="primary">Sejjel</button>
     </div>
