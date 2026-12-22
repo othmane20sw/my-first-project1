@@ -3,6 +3,8 @@
 Studio dyalk dyal tsawer o vidéos b AI. Kaykhdm f PC dyalk b OpenRouter.
 
 ## Kifach tbda
+Fekk l zip 9bl (click droit, "Extraire tout"). Ma t7ellch `public/index.html` nichan: l'app katbda mn `start.bat`.
+
 1. Installi **Node.js LTS** (version 20 wla kter) mn https://nodejs.org/en/download. Mrra wa7da.
 2. **Windows:** cliki jouj mrrat 3la `start.bat`. **Mac:** 7ell Terminal, kteb `sh ` o jerr fih `start.command`, mn b3d Enter.
 3. Lpage katt7ell f http://localhost:4870. Khlli lfenetre lk7la me7loula.

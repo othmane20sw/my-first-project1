@@ -3,7 +3,7 @@
 @property --a{syntax:"<angle>";inherits:true;initial-value:0deg}
 :root{--petrol:#0f2f38;--deep:#0a232a;--lift:#1b4753;--line:#3a6570;--paper-white:#f4f7f5;--soft:#b3cace;--butter:#ffcf4a;--coral:#ff7757;--ink:#0a232a;--paper:#c9d3d6}
 *{box-sizing:border-box}
-[hidden]{display:none!important}
+[hidden],#direct{display:none!important}
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--petrol);color:var(--paper-white);font:400 16px/1.5 "Hanken Grotesk",system-ui,sans-serif;color-scheme:dark}
 button,select,textarea,input{font:inherit;color:inherit}
 button{cursor:pointer}
