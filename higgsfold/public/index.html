@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L9ta</title>
+<meta name="theme-color" content="#0f2f38">
+<title>Higgsfold</title>
 <link rel="icon" href="/icon.svg">
 <link rel="stylesheet" href="/app.css">
 </head>
 <body>
 <header>
-  <h1><span lang="ary" dir="rtl">لقطة</span> L9ta</h1>
+  <button type="button" class="logo" data-tab="home"><img src="/icon.svg" alt="" width="30" height="30">Higgsfold</button>
   <nav aria-label="Lpages">
     <button type="button" data-tab="image">Tsawer</button>
     <button type="button" data-tab="video">Vidéo</button>
@@ -18,10 +19,47 @@
   <button type="button" id="openSettings" class="status"></button>
 </header>
 
-<main id="studio">
+<main id="home" hidden>
+  <section class="hero">
+    <h1>Kteb fikra, 7ellha tswira.</h1>
+    <div class="leporello" role="img" aria-label="Sa7a f mdina 9dima, mqessma 3la khamsa d twyat, kol twya b style mkhtalef"><i></i><i></i><i></i><i></i><i></i></div>
+    <form id="quick">
+      <label for="quickPrompt" class="sr">Chno bghiti tchof</label>
+      <input id="quickPrompt" maxlength="5000" autocomplete="off" placeholder="Mochch f bab dyal jnan">
+      <button type="submit" class="primary">7ell f studio</button>
+    </form>
+  </section>
+
+  <section class="looks">
+    <h2>Lma9ta3 wa7ed, lyed katbeddel</h2>
+    <p>Khtar style, o l'app katzid lwesf dyalo l prompt dyalk. Hado mital t9ribi: natija kattbeddel m3a kol modèle.</p>
+    <div id="looks"></div>
+  </section>
+
+  <section class="motion">
+    <div class="frame"><img id="moveDemo" src="/img/cine.webp" alt="Sa7a f mdina 9dima m3a mochch f drouj" loading="lazy"></div>
+    <div>
+      <h2>7errek lcaméra</h2>
+      <p>Cliki 3la 7araka bach tchof kifach katban, 3ad khdem biha f vidéo.</p>
+      <div id="moveButtons"></div>
+      <button type="button" class="link" id="toVideo">Sayeb vidéo b had l7araka</button>
+    </div>
+  </section>
+
+  <section class="costs">
+    <div>
+      <h2>Taman kayban 9bl</h2>
+      <p>Katkhelles nichan l OpenRouter 3la kol l9ta. Nta li kat7edded ch7al f nhar, o l'app kat7bes mlli twsel.</p>
+    </div>
+    <table><caption class="sr">Mital dyal tamanat</caption><tbody id="costs"></tbody></table>
+  </section>
+
+  <footer>Higgsfold projet chakhsi. Ma 3ndo 7ta 3ala9a b Higgsfield.</footer>
+</main>
+
+<main id="studio" hidden>
   <section class="set" aria-label="L9ta">
-    <div class="roll" aria-hidden="true"></div>
-    <div class="paper" aria-hidden="true"></div>
+    <div class="paper" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div id="stage" aria-live="polite"></div>
   </section>
   <div id="actions" hidden></div>
@@ -45,7 +83,7 @@
       <label class="check"><input type="checkbox" id="audio" checked> Sout</label>
       <div class="go">
         <p id="price" aria-live="polite"></p>
-        <button type="submit" id="generate" disabled>Generate</button>
+        <button type="submit" id="generate" class="primary" disabled>Generate</button>
       </div>
     </div>
     <label class="check accept" id="acceptBox" hidden><input type="checkbox" id="accept"> Fhemt belli taman ma m3roufch 9bl, o bghit nkemmel</label>
@@ -71,7 +109,7 @@
     <div class="row">
       <button type="button" id="removeKey">7eyyed l key</button>
       <button type="button" id="closeSettings">Sedd</button>
-      <button type="submit" id="saveSettings">Sejjel</button>
+      <button type="submit" id="saveSettings" class="primary">Sejjel</button>
     </div>
   </form>
 </dialog>

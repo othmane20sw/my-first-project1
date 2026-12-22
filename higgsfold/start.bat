@@ -1,6 +1,6 @@
 @echo off
 cd /d "%~dp0"
-title L9ta
+title Higgsfold
 where node >nul 2>nul
 if errorlevel 1 (
   echo Khassek Node.js. Ghadi n7ell lik lpage: nzzel "LTS", installih, o 3awd cliki hna.

@@ -1,4 +1,4 @@
-# L9ta
+# Higgsfold
 
 Studio dyalk dyal tsawer o vidéos b AI. Kaykhdm f PC dyalk b OpenRouter.
 
@@ -20,3 +20,6 @@ L'app katbda f **démo**: rsoma d'exemple, bla key o bla flous. Machi natija dya
 - Styles o 7arakat dyal caméra kaynin f `public/presets.js`, t9der tbeddelhom.
 
 Test: `npm test`
+
+## Smiya
+Higgsfold projet chakhsi. Ma 3ndo 7ta 3ala9a b Higgsfield. Smiya 9riba bzzaf mnhom, donc beddelha 9bl ma tnchro wla tbi3 bih.

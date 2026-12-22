@@ -239,7 +239,7 @@ export function createApp({ dataDir = path.join(HERE, 'data'), origin = 'https:/
     if (!st.isFile()) { res.writeHead(404).end('Ma kaynch'); return; }
     const h = { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream', 'Accept-Ranges': 'bytes', 'Cache-Control': isMedia ? 'private, max-age=86400' : 'no-cache' };
     if (isMedia) h['Content-Security-Policy'] = "default-src 'none'; style-src 'unsafe-inline'; sandbox";
-    if (download) h['Content-Disposition'] = `attachment; filename="l9ta-${path.basename(file).slice(0, 8)}${path.extname(file)}"`;
+    if (download) h['Content-Disposition'] = `attachment; filename="higgsfold-${path.basename(file).slice(0, 8)}${path.extname(file)}"`;
     const r = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
     let start = 0; let end = st.size - 1; let code = 200;
     if (r && (r[1] || r[2])) {
@@ -277,7 +277,7 @@ export function createApp({ dataDir = path.join(HERE, 'data'), origin = 'https:/
       const md = /^\/media\/([0-9a-f-]{36}\.[a-z0-9]{3,4})$/.exec(url.pathname);
       if (md) return sendFile(req, res, path.join(media, md[1]), { isMedia: true, download: url.searchParams.has('download') });
       const name = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
-      if (!/^(fonts\/)?[\w-]+\.(html|css|js|woff2|svg)$/.test(name)) throw new Oops(404, 'Ma kaynch');
+      if (!/^(fonts\/|img\/)?[\w-]+\.(html|css|js|woff2|svg|webp)$/.test(name)) throw new Oops(404, 'Ma kaynch');
       res.setHeader('Content-Security-Policy', "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'");
       return sendFile(req, res, path.join(HERE, 'public', name));
     } catch (e) {

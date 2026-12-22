@@ -8,7 +8,7 @@ const ratioOf = (r) => { const m = /^([\d.]+):([\d.]+)$/.exec(r || ''); return m
 
 let state = { items: [], hasKey: false };
 let models = []; let defaults = {};
-let tab = load('tab', 'image'); let kind = tab === 'video' ? 'video' : 'image';
+let tab = load('tab', 'home'); let kind = tab === 'video' ? 'video' : 'image';
 let current = null; let style = load('style', ''); let move = '';
 let picture = null; // { image } mn l PC, wla { fromItem } mn la galerie
 let price = null; let sending = false; let timer = null;
@@ -93,7 +93,23 @@ function radios(box, list, name, value, onpick) {
 }
 function setStyle(id) { style = STYLES.some((s) => s.id === id) ? id : ''; store('style', style); document.documentElement.style.setProperty('--paper', STYLES.find((s) => s.id === style).paper); }
 const isMovie = (i) => i.kind === 'video' && !i.file.endsWith('.svg');
-let drawn = '';
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+// Tswira jdida katt7ell b7al wr9a mtwya 3la khamsa.
+function unfold(img) {
+  if (calm.matches) return;
+  img.style.visibility = 'hidden';
+  const run = () => {
+    if (!img.isConnected || !img.offsetWidth) { img.style.visibility = ''; return; }
+    const sheet = el('div', { className: 'opening', ariaHidden: 'true' });
+    Object.assign(sheet.style, { left: `${img.offsetLeft}px`, top: `${img.offsetTop}px`, width: `${img.offsetWidth}px`, height: `${img.offsetHeight}px`, justifyContent: 'center' });
+    sheet.style.setProperty('--w', `${img.offsetWidth / 5}px`);
+    for (let k = 0; k < 5; k++) { const f = el('i'); f.style.backgroundImage = `url("${img.src}")`; f.style.backgroundPosition = `${k * 25}% 0`; sheet.append(f); }
+    const end = () => { sheet.remove(); img.style.visibility = ''; };
+    sheet.onanimationend = end; setTimeout(end, 1400); img.after(sheet);
+  };
+  if (img.complete && img.naturalWidth) run(); else { img.onload = run; img.onerror = () => { img.style.visibility = ''; }; }
+}
+let drawn = ''; let awaited = null;
 function drawStage() {
   const i = state.items.find((x) => x.id === current);
   const sig = i ? `${i.id}${i.status}${i.note || ''}` : `empty${kind}`;
@@ -105,6 +121,7 @@ function drawStage() {
     return;
   }
   if (i.status === 'pending') {
+    awaited = i.id;
     const w = el('div', { className: 'waiting' }, el('b', { textContent: i.kind === 'video' ? 'Lvidéo katsayeb' : 'Tswira katsayeb' }),
       el('span', { textContent: i.note ? `${i.note} Ghan3awdo nsowlo.` : i.kind === 'video' && !i.demo ? 'T9der tched chi d9aye9. T9der tsedd l\'app o trje3 mn b3d.' : 'Chwiya d sber.' }), el('progress', { ariaLabel: 'Khddam' }));
     w.style.setProperty('--r', ratioOf(i.ratio)); stage.replaceChildren(w); return;
@@ -116,6 +133,7 @@ function drawStage() {
     $('actions').replaceChildren(el('p', { textContent: i.prompt, title: i.prompt }), again, del); return;
   }
   stage.replaceChildren(isMovie(i) ? el('video', { className: 'shot', src: `/media/${i.file}`, controls: true, loop: true, autoplay: true, muted: true, playsInline: true }) : el('img', { className: 'shot', src: `/media/${i.file}`, alt: i.prompt }));
+  if (awaited === i.id) { awaited = null; if (!isMovie(i)) unfold(stage.firstChild); }
   const animate = i.kind === 'image' ? el('button', { type: 'button', className: 'link', textContent: '7errekha (vidéo)' }) : null;
   if (animate) animate.onclick = () => { setPicture({ fromItem: i.id, src: `/media/${i.file}` }); setTab('video', null, true); $('prompt').value = ''; $('prompt').placeholder = 'Kteb kifach bghitiha tt7errek'; $('prompt').focus(); };
   $('actions').replaceChildren(el('p', { textContent: `${i.modelName}, ${i.demo ? 'démo' : money(i.cost || 0)}: ${i.prompt}`, title: i.prompt }),
@@ -124,7 +142,7 @@ function drawStage() {
 function reuse(i) {
   chosen[i.kind] = { ...chosen[i.kind], model: i.model, ratio: i.ratio, resolution: i.resolution, duration: i.duration };
   if (kind !== i.kind || tab === 'gallery') setTab(i.kind, i.id); else { fillModels(); askPrice(); }
-  setStyle(i.style); radios($('styles'), STYLES, 'style', style, setStyle); $('prompt').value = i.prompt; $('prompt').focus();
+  pickStyle(i.style); $('prompt').value = i.prompt; $('prompt').focus();
 }
 async function remove(i) {
   if (!confirm('Tms7 had l9ta? Ma ymkench trje3.')) return;
@@ -150,8 +168,10 @@ function drawSheet() {
 // ---------- State ----------
 function setTab(t, show = null, keepPicture = false) {
   tab = t; store('tab', t);
-  for (const b of document.querySelectorAll('nav button')) b.toggleAttribute('aria-current', b.dataset.tab === t);
-  $('studio').hidden = t === 'gallery'; $('gallery').hidden = t !== 'gallery';
+  for (const b of document.querySelectorAll('[data-tab]')) { if (b.dataset.tab === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  $('home').hidden = t !== 'home'; $('gallery').hidden = t !== 'gallery'; $('studio').hidden = t === 'home' || t === 'gallery';
+  scrollTo(0, 0);
+  if (t === 'home') return;
   if (t === 'gallery') { drawSheet(); return; }
   const changed = kind !== t; kind = t; if (changed && !keepPicture) setPicture(null); current = show ?? (changed ? null : current);
   $('movesBox').hidden = kind !== 'video'; $('prompt').placeholder = 'Kteb chno bghiti tchof';
@@ -195,7 +215,7 @@ $('model').onchange = () => { fillOptions(chosen[kind]); if (picture && model().
 for (const id of ['ratio', 'resolution', 'quality', 'duration', 'audio']) $(id).onchange = askPrice;
 $('attach').onclick = () => $('file').click(); $('file').onchange = () => takeFile($('file').files[0]);
 $('detach').onclick = () => { setPicture(null); askPrice(); };
-for (const b of document.querySelectorAll('nav button')) b.onclick = () => setTab(b.dataset.tab);
+for (const b of document.querySelectorAll('[data-tab]')) b.onclick = () => setTab(b.dataset.tab);
 
 // ---------- Settings ----------
 function drawSettings(extra = '') {
@@ -215,10 +235,46 @@ $('settingsForm').onsubmit = async (e) => {
 };
 $('removeKey').onclick = async () => { if (!confirm('T7eyyed l key mn had l PC?')) return; try { update(await api('/api/settings', { removeKey: true })); drawSettings(); } catch (x) { showError('settingsError', x.message); } };
 
-setStyle(style); radios($('styles'), STYLES, 'style', style, setStyle); radios($('moves'), MOVES, 'move', '', (id) => { move = id; });
+// ---------- Lbdya ----------
+const pickStyle = (id) => { setStyle(id); radios($('styles'), STYLES, 'style', style, setStyle); };
+const pickMove = (id) => { move = id; radios($('moves'), MOVES, 'move', move, (x) => { move = x; }); };
+$('looks').replaceChildren(...['zellige', 'anime', 'affiche', 'cine', 'aquarelle'].map((id) => {
+  const s = STYLES.find((x) => x.id === id);
+  const b = el('button', { type: 'button' }, el('img', { src: `/img/${id}.webp`, alt: '', loading: 'lazy' }), el('span', { textContent: s.name }));
+  b.style.setProperty('--c', s.paper); b.onclick = () => { pickStyle(id); setTab('image'); $('prompt').focus(); }; return b;
+}));
+let demoMove = 'in';
+$('moveButtons').replaceChildren(...MOVES.filter((m) => m.id).map((m) => {
+  const b = el('button', { type: 'button', textContent: m.name }); b.setAttribute('aria-pressed', 'false');
+  b.onclick = () => {
+    demoMove = m.id; for (const x of $('moveButtons').children) x.setAttribute('aria-pressed', String(x === b));
+    const img = $('moveDemo'); img.className = ''; void img.offsetWidth; img.className = `go-${m.id}`;
+  };
+  return b;
+}));
+$('toVideo').onclick = () => { pickMove(demoMove); setTab('video'); $('prompt').focus(); };
+$('quick').onsubmit = (e) => { e.preventDefault(); $('prompt').value = $('quickPrompt').value.trim() || $('quickPrompt').placeholder; setTab('image'); $('prompt').focus(); };
+async function drawCosts() {
+  const rows = [
+    ['bytedance-seed/seedream-5-5', 'Tswira, 1K', { ratio: '1:1', resolution: '1K' }],
+    ['black-forest-labs/flux-3-1-image', 'Tswira, 1K, qualité sghira', { ratio: '1:1', resolution: '1K', quality: 'low' }],
+    ['google/veo-3.1-lite', 'Vidéo, 4s, 720p, b sout', { ratio: '16:9', resolution: '720p', duration: 4, audio: true }],
+    ['google/veo-3.1', 'Vidéo, 4s, 720p, b sout', { ratio: '16:9', resolution: '720p', duration: 4, audio: true }],
+  ];
+  const got = await Promise.all(rows.map(async ([id, what, q]) => {
+    const m = models.find((x) => x.id === id); if (!m) return null;
+    try { const p = await api('/api/estimate', { model: id, ...q }); return p.usd === null ? null : el('tr', {}, el('th', { scope: 'row' }, el('b', { textContent: m.name }), el('span', { textContent: what })), el('td', { textContent: money(p.usd) })); } catch { return null; }
+  }));
+  $('costs').replaceChildren(...got.filter(Boolean)); document.querySelector('.costs').hidden = !got.some(Boolean);
+}
+
+setStyle(style); pickStyle(style); pickMove('');
+if (!['home', 'image', 'video', 'gallery'].includes(tab)) tab = 'home';
+$('home').hidden = tab !== 'home'; $('gallery').hidden = tab !== 'gallery'; $('studio').hidden = tab === 'home' || tab === 'gallery';
 try {
   const wait = api('/api/models'); wait.catch(() => {});
   update(await api('/api/state')); drawPrice('Kanjibo les modèles');
   const m = await wait; models = m.list; defaults = m.defaults;
-  setTab(['image', 'video', 'gallery'].includes(tab) ? tab : 'image'); if (tab === 'gallery') { fillModels(); askPrice(); }
-} catch (e) { showError('error', e.message); }
+  setTab(tab); if (tab === 'gallery' || tab === 'home') { fillModels(); askPrice(); }
+  drawCosts();
+} catch (e) { showError('error', e.message); $('openSettings').textContent = 'L\'app tseddat'; }

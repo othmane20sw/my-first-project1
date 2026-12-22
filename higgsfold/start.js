@@ -10,6 +10,6 @@ const open = () => {
 };
 const server = createApp();
 server.on('error', (e) => {
-  if (e.code === 'EADDRINUSE') { console.log(`L9ta deja khddama: ${url}`); open(); process.exitCode = 0; } else { console.error(e.message); process.exitCode = 1; }
+  if (e.code === 'EADDRINUSE') { console.log(`Higgsfold deja khddama: ${url}`); open(); process.exitCode = 0; } else { console.error(e.message); process.exitCode = 1; }
 });
-server.listen(port, '127.0.0.1', () => { console.log(`\n  L9ta khddama: ${url}\n  Khlli had lfenetre me7loula. Bach tseddha: Ctrl+C\n`); open(); });
+server.listen(port, '127.0.0.1', () => { console.log(`\n  Higgsfold khddama: ${url}\n  Khlli had lfenetre me7loula. Bach tseddha: Ctrl+C\n`); open(); });
